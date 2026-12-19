@@ -1,0 +1,8 @@
+# Antes de acrescentar dev: ogstun ao upf.yaml (2026-12-13 15:52:09)
+# Logo depois de iperf3 UE->10.45.0.1, 22 s a 20 Mbit/s (53.8 MB)
+ogstun rx_bytes: 58553661
+ogstun tx_bytes: 577537
+fivegs_ep_n3_gtp_indatapktn3upf (Prometheus): ['0']
+fivegs_ep_n3_gtp_outdatapktn3upf (Prometheus): ['0']
+open5gs_gtp_rx_bytes_total (Prometheus): sem séries
+open5gs_subscriber_up_bytes_total (Prometheus): sem séries

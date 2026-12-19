@@ -1,0 +1,63 @@
+Extra do ponto 9: UPF por slice   12/12/2026 19:35   sudo ./scripts/upf_por_slice.sh ligar
+Slice 1/010203 -> SMF (127.0.0.4) -> UPF (127.0.0.7), pool 10.45.0.0/16 na ogstun
+Slice 2/112233 -> SMF2 (127.0.0.24) -> UPF2 (127.0.0.27), pool 10.46.0.0/16 na ogstun2
+
+== Saída do "ligar"
+== Cópia da configuração atual em /etc/open5gs/backups/antes_ponto9_20261212_193539
+== smf.yaml (só slice 1), smf2.yaml e upf2.yaml
+== ogstun2 com 10.46.0.1/16 (systemd-networkd, como a ogstun do pacote)
+== NAT e FORWARD para 10.46.0.0/16
+== Serviços open5gs-upf2d e open5gs-smf2d
+== Estado
+   smf   active
+   smf2  active
+   upf   active
+   upf2  active
+   amf   active
+   ogstun2          UP             10.46.0.1/16
+   smf2.log: 12/12 19:35:40.460: [smf] INFO: PFCP associated [127.0.0.27]:8805 (../src/smf/pfcp-sm.c:189)
+
+== Testes com o extra ligado (excerto de p04_testes_20261212_193544.txt)
+== 5. UE12 muda do slice 1/010203 para o 2/112233
+ue12 (p04-ue12-sl2.yaml): IMSI 001010000000012, IP 10.46.0.2, namespace ueransim-001010000000012-internet-psi1
+IP do UE12: 10.45.0.3 no slice 1  ->  10.46.0.2 no slice 2
+UE12 no slice 2 -> internet (por que UPF sai?):
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=127 time=19.2 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=127 time=19.4 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=127 time=18.2 ms
+3 packets transmitted, 3 received, 0% packet loss, time 1002ms
+-- GTP-U visto em lo (127.0.0.1 = gNB1, 127.0.0.30 = gNB2, 127.0.0.7 = UPF, 127.0.0.27 = UPF2 do extra do ponto 9):
+127.0.0.1.2152 > 127.0.0.27.2152: UDP, length 100
+127.0.0.27.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.27.2152: UDP, length 100
+127.0.0.27.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.27.2152: UDP, length 100
+127.0.0.27.2152 > 127.0.0.1.2152: UDP, length 100
+
+
+== 6. UE11 (slice 1) -> UE12 (slice 2, 10.46.0.2)
+64 bytes from 10.46.0.2: icmp_seq=1 ttl=63 time=2.03 ms
+64 bytes from 10.46.0.2: icmp_seq=2 ttl=63 time=3.07 ms
+64 bytes from 10.46.0.2: icmp_seq=3 ttl=63 time=6.01 ms
+3 packets transmitted, 3 received, 0% packet loss, time 1001ms
+-- GTP-U visto em lo (127.0.0.1 = gNB1, 127.0.0.30 = gNB2, 127.0.0.7 = UPF, 127.0.0.27 = UPF2 do extra do ponto 9):
+127.0.0.1.2152 > 127.0.0.7.2152: UDP, length 100
+127.0.0.27.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.27.2152: UDP, length 100
+127.0.0.7.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.7.2152: UDP, length 100
+127.0.0.27.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.27.2152: UDP, length 100
+127.0.0.7.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.7.2152: UDP, length 100
+127.0.0.27.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.27.2152: UDP, length 100
+127.0.0.7.2152 > 127.0.0.1.2152: UDP, length 100
+
+== Métricas depois dos testes (sessões que ficaram, ver ponto 4.4)
+SMF 127.0.0.4: fivegs_smffunction_sm_sessionnbr{plmnid="00101",snssai="1-010203"} 2 
+SMF 127.0.0.24: fivegs_smffunction_sm_sessionnbr{plmnid="00101",snssai="2-112233"} 1 
+UPF 127.0.0.7: fivegs_upffunction_upf_sessionnbr 2 pfcp_peers_active 1 
+UPF 127.0.0.27: fivegs_upffunction_upf_sessionnbr 1 pfcp_peers_active 1 
+ogstun2          UP             10.46.0.1/16 fe80::a37d:8dda:7b40:3c5f/64 
+active active 

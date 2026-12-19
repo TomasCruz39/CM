@@ -1,0 +1,27 @@
+== p02_corte_A_nms
+cortes (s): 12.98; 12.90; 12.91; 12.83; 12.93; 12.92; 12.85; 12.85; 12.83; 12.95
+n = 10   média = 12.89 s   desvio = 0.05 s   mín = 12.83   máx = 12.98
+IC 95 %: 12.89 ± 0.04 s   [12.86; 12.93]
+
+== p02_corte_B_amf
+cortes (s): 0.47; 0.43; 0.44; 0.56; 0.55; 0.56; 0.43; 0.44; 0.54; 0.56
+n = 10   média = 0.50 s   desvio = 0.06 s   mín = 0.43   máx = 0.56
+IC 95 %: 0.50 ± 0.04 s   [0.45; 0.54]
+
+== p02_corte_C_5g
+cortes (s): 6.65; 6.75; 6.82; 6.80; 6.77; 6.84; 6.77; 6.88; 6.75; 6.64
+n = 10   média = 6.77 s   desvio = 0.08 s   mín = 6.64   máx = 6.88
+IC 95 %: 6.77 ± 0.05 s   [6.71; 6.82]
+
+== p02_corte_A_nms - p02_corte_B_amf (Welch)
+diferença = 12.40 ± 0.05 s (IC 95 %)   razão das médias = 25.9
+t = 489.99   gl = 17.7   p < 0.001
+
+== p02_corte_A_nms - p02_corte_C_5g (Welch)
+diferença = 6.13 ± 0.06 s (IC 95 %)   razão das médias = 1.9
+t = 209.15   gl = 16.0   p < 0.001
+
+== p02_corte_B_amf - p02_corte_C_5g (Welch)
+diferença = -6.27 ± 0.06 s (IC 95 %)   razão das médias = 0.1
+t = -203.79   gl = 17.1   p < 0.001
+

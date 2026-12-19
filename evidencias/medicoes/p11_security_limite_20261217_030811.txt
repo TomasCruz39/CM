@@ -1,0 +1,8 @@
+# limite, 17/12/2026 03:08:11, open5gs-nms em http://127.0.0.1:8888
+IP 127.0.0.11: 10 passwords erradas aceites (401), a 11.ª foi bloqueada (429) ao fim de 0.03 s
+IP 127.0.0.12: 10 passwords erradas aceites (401), a 11.ª foi bloqueada (429) ao fim de 0.01 s
+IP 127.0.0.13: 10 passwords erradas aceites (401), a 11.ª foi bloqueada (429) ao fim de 0.02 s
+IP 127.0.0.14: 10 passwords erradas aceites (401), a 11.ª foi bloqueada (429) ao fim de 0.01 s
+IP 127.0.0.15: 10 passwords erradas aceites (401), a 11.ª foi bloqueada (429) ao fim de 0.03 s
+n = 5   falhas até bloquear: mín = 10   máx = 10
+Cada IP começou a contar do zero: o limite é por IP, não por utilizador.

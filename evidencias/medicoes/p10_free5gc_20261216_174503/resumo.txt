@@ -1,0 +1,513 @@
+# Ponto 10: registo no Free5GC (sem UPF)   2026-12-16 17:46:15   10 corrida(s)
+# Free5GC v4.3.0, UERANSIM v3.4.0-9-g02672fc8, 12 CPUs
+
+################ Free5GC, 10 UEs, corrida 1
+registo concluído:     n=10  média 0.79  mediana 0.19  p90 0.23  mín 0.19  máx 6.12
+registados:            10/10
+SQN resync:            10   cell selection failure: 0
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf           9.5     34.7
+   ausf          4.7     33.4
+   mongod       10.4     94.3
+   nrf          31.3     31.2
+   nr-gnb        1.0     10.6
+   nr-ue         1.9      9.0
+   nssf          0.9     23.0
+   pcf           2.8     29.7
+   smf           3.7     29.2
+   udm           8.5     29.0
+   udr          10.4     29.5
+
+################ Free5GC, 50 UEs, corrida 1
+registo concluído:     n=50  média 1.21  mediana 0.32  p90 2.62  mín 0.14  máx 8.60
+registados:            50/50
+SQN resync:            40   cell selection failure: 16
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          19.1     45.9
+   ausf         10.5     40.2
+   mongod       16.7     94.5
+   nrf          46.3     32.6
+   nr-gnb        5.7     10.7
+   nr-ue         4.8     14.8
+   nssf          3.7     25.3
+   pcf           7.4     31.0
+   smf           9.3     32.6
+   udm          19.1     31.1
+   udr          19.1     31.4
+
+################ Free5GC, 100 UEs, corrida 1
+registo concluído:     n=100  média 0.93  mediana 0.54  p90 2.61  mín 0.37  máx 2.75
+registados:            100/100
+SQN resync:            50   cell selection failure: 19
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          64.8     80.9
+   ausf         23.2     43.0
+   mongod       71.3     94.9
+   nrf         142.6     31.3
+   nr-gnb       13.4     10.8
+   nr-ue        14.8     22.0
+   nssf          9.3     25.3
+   pcf          16.7     31.8
+   smf          22.2     33.9
+   udm          75.9     33.2
+   udr          80.6     32.2
+
+################ Free5GC, 10 UEs, corrida 2
+registo concluído:     n=10  média 0.35  mediana 0.07  p90 0.18  mín 0.07  máx 2.53
+registados:            10/10
+SQN resync:            0   cell selection failure: 1
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf           8.6     35.3
+   ausf          1.0     43.1
+   mongod        6.7     94.9
+   nrf          27.7     31.9
+   nr-gnb        1.0     10.5
+   nr-ue         1.9      8.9
+   nssf          1.0     25.4
+   pcf           1.0     31.9
+   smf           2.9     32.6
+   udm           6.7     31.9
+   udr           7.6     32.5
+
+################ Free5GC, 50 UEs, corrida 2
+registo concluído:     n=50  média 0.72  mediana 0.21  p90 2.56  mín 0.14  máx 2.67
+registados:            50/50
+SQN resync:            0   cell selection failure: 11
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          21.8     53.5
+   ausf          9.5     42.6
+   mongod       16.1     94.9
+   nrf          42.1     33.2
+   nr-gnb        4.7     10.6
+   nr-ue         5.7     14.7
+   nssf          2.7     25.4
+   pcf           2.8     32.4
+   smf          10.1     33.5
+   udm          20.8     32.8
+   udr          19.9     33.1
+
+################ Free5GC, 100 UEs, corrida 2
+registo concluído:     n=100  média 1.15  mediana 0.43  p90 2.65  mín 0.28  máx 2.69
+registados:            100/100
+SQN resync:            0   cell selection failure: 34
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          47.1     72.4
+   ausf          8.3     43.0
+   mongod       48.0     95.1
+   nrf         100.7     32.2
+   nr-gnb       12.4     10.7
+   nr-ue        10.5     22.0
+   nssf          4.6     25.3
+   pcf           8.3     32.1
+   smf          17.6     34.1
+   udm          49.9     33.4
+   udr          53.6     32.2
+
+################ Free5GC, 10 UEs, corrida 3
+registo concluído:     n=10  média 0.13  mediana 0.13  p90 0.18  mín 0.07  máx 0.18
+registados:            10/10
+SQN resync:            0   cell selection failure: 0
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          10.5     36.7
+   ausf          1.9     43.0
+   mongod        8.6     95.2
+   nrf          22.0     33.9
+   nr-gnb        1.0     10.6
+   nr-ue         1.0      9.0
+   nssf          1.0     25.7
+   pcf           1.0     32.1
+   smf           1.9     34.1
+   udm           6.7     32.8
+   udr           7.6     33.0
+
+################ Free5GC, 50 UEs, corrida 3
+registo concluído:     n=50  média 0.54  mediana 0.45  p90 0.67  mín 0.30  máx 1.49
+registados:            50/50
+SQN resync:            0   cell selection failure: 0
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          32.3     60.7
+   ausf         12.0     42.5
+   mongod       31.4     95.6
+   nrf          70.8     33.3
+   nr-gnb        6.5     10.6
+   nr-ue         7.2     14.8
+   nssf          4.5     25.8
+   pcf           8.1     32.2
+   smf          12.5     34.1
+   udm          33.2     33.4
+   udr          34.1     33.2
+
+################ Free5GC, 100 UEs, corrida 3
+registo concluído:     n=100  média 1.05  mediana 0.47  p90 2.66  mín 0.32  máx 2.81
+registados:            100/100
+SQN resync:            0   cell selection failure: 28
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          52.2     69.1
+   ausf         10.1     43.3
+   mongod       54.9     95.7
+   nrf         106.1     33.6
+   nr-gnb       14.2     10.7
+   nr-ue        13.2     21.9
+   nssf          6.4     25.8
+   pcf          11.9     32.7
+   smf          18.3     34.8
+   udm          55.8     33.5
+   udr          61.3     33.6
+
+################ Free5GC, 10 UEs, corrida 4
+registo concluído:     n=10  média 0.34  mediana 0.07  p90 0.18  mín 0.07  máx 2.54
+registados:            10/10
+SQN resync:            0   cell selection failure: 1
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf           9.5     35.1
+   ausf          1.9     43.3
+   mongod        6.7     95.8
+   nrf          22.8     33.7
+   nr-gnb        1.0     10.6
+   nr-ue         1.9      8.9
+   nssf          0.0     25.9
+   pcf           1.9     32.6
+   smf           1.9     34.2
+   udm           7.6     32.6
+   udr           7.6     32.6
+
+################ Free5GC, 50 UEs, corrida 4
+registo concluído:     n=50  média 0.51  mediana 0.22  p90 2.56  mín 0.15  máx 2.57
+registados:            50/50
+SQN resync:            0   cell selection failure: 6
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          20.0     59.3
+   ausf          8.6     42.1
+   mongod       21.1     96.2
+   nrf          49.5     33.5
+   nr-gnb        5.7     10.7
+   nr-ue         5.7     14.8
+   nssf          5.5     26.0
+   pcf           4.6     32.6
+   smf          12.8     34.2
+   udm          19.3     33.0
+   udr          22.0     32.5
+
+################ Free5GC, 100 UEs, corrida 4
+registo concluído:     n=100  média 0.96  mediana 0.54  p90 2.58  mín 0.39  máx 2.73
+registados:            100/100
+SQN resync:            0   cell selection failure: 18
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          60.4     81.4
+   ausf         14.9     42.6
+   mongod       58.6     96.7
+   nrf         123.4     32.9
+   nr-gnb       17.2     10.8
+   nr-ue        13.1     22.1
+   nssf          7.9     26.0
+   pcf          10.5     32.7
+   smf          19.2     34.2
+   udm          64.7     33.5
+   udr          67.4     33.3
+
+################ Free5GC, 10 UEs, corrida 5
+registo concluído:     n=10  média 0.33  mediana 0.07  p90 0.18  mín 0.07  máx 2.54
+registados:            10/10
+SQN resync:            0   cell selection failure: 1
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf           7.6     34.2
+   ausf          1.9     42.6
+   mongod        8.6     97.0
+   nrf          25.7     34.5
+   nr-gnb        1.0     10.6
+   nr-ue         1.9      9.0
+   nssf          1.0     25.4
+   pcf           1.0     33.4
+   smf           1.9     33.6
+   udm           5.7     33.2
+   udr           6.7     33.1
+
+################ Free5GC, 50 UEs, corrida 5
+registo concluído:     n=50  média 0.63  mediana 0.21  p90 2.56  mín 0.14  máx 2.66
+registados:            50/50
+SQN resync:            0   cell selection failure: 9
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          17.2     52.4
+   ausf          7.7     42.8
+   mongod       17.7     97.2
+   nrf          45.5     33.5
+   nr-gnb        3.8     10.7
+   nr-ue         3.8     14.8
+   nssf          3.7     25.6
+   pcf           4.6     33.4
+   smf           9.3     34.1
+   udm          18.2     33.3
+   udr          17.2     33.1
+
+################ Free5GC, 100 UEs, corrida 5
+registo concluído:     n=100  média 1.16  mediana 0.40  p90 2.66  mín 0.26  máx 2.79
+registados:            100/100
+SQN resync:            0   cell selection failure: 35
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          43.3     73.9
+   ausf          8.6     42.9
+   mongod       46.0     97.6
+   nrf          95.7     32.9
+   nr-gnb       14.3     10.7
+   nr-ue        10.5     22.0
+   nssf          5.5     25.7
+   pcf           9.2     33.1
+   smf          16.6     34.1
+   udm          47.9     33.3
+   udr          48.8     33.6
+
+################ Free5GC, 10 UEs, corrida 6
+registo concluído:     n=10  média 0.35  mediana 0.07  p90 0.18  mín 0.07  máx 2.54
+registados:            10/10
+SQN resync:            0   cell selection failure: 1
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf           7.6     36.7
+   ausf          1.0     42.9
+   mongod        6.7     97.8
+   nrf          22.8     32.2
+   nr-gnb        1.0     10.6
+   nr-ue         1.9      8.9
+   nssf          0.0     25.7
+   pcf           1.0     33.0
+   smf           1.0     33.3
+   udm           7.6     32.3
+   udr           7.6     33.8
+
+################ Free5GC, 50 UEs, corrida 6
+registo concluído:     n=50  média 0.53  mediana 0.25  p90 2.55  mín 0.17  máx 2.66
+registados:            50/50
+SQN resync:            0   cell selection failure: 6
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          20.0     58.3
+   ausf          8.6     43.0
+   mongod       20.1     97.8
+   nrf          49.4     33.8
+   nr-gnb        5.7     10.7
+   nr-ue         4.6     14.8
+   nssf          3.7     26.0
+   pcf           5.5     32.6
+   smf          11.0     34.1
+   udm          21.0     33.6
+   udr          21.0     33.7
+
+################ Free5GC, 100 UEs, corrida 6
+registo concluído:     n=100  média 0.88  mediana 0.43  p90 2.69  mín 0.30  máx 2.69
+registados:            100/100
+SQN resync:            0   cell selection failure: 21
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          55.6     82.9
+   ausf         11.1     43.2
+   mongod       56.5     98.0
+   nrf         118.6     34.0
+   nr-gnb       14.3     10.7
+   nr-ue        13.0     22.0
+   nssf          6.5     26.2
+   pcf          12.0     33.2
+   smf          20.4     34.6
+   udm          59.3     33.5
+   udr          62.1     33.6
+
+################ Free5GC, 10 UEs, corrida 7
+registo concluído:     n=10  média 0.11  mediana 0.07  p90 0.18  mín 0.07  máx 0.18
+registados:            10/10
+SQN resync:            0   cell selection failure: 0
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf           8.6     35.0
+   ausf          1.9     42.7
+   mongod        7.6     98.2
+   nrf          23.9     32.0
+   nr-gnb        1.0     10.4
+   nr-ue         1.9      9.0
+   nssf          1.0     26.2
+   pcf           1.0     33.2
+   smf           1.9     34.7
+   udm           7.6     32.7
+   udr           6.7     33.6
+
+################ Free5GC, 50 UEs, corrida 7
+registo concluído:     n=50  média 0.73  mediana 0.21  p90 2.56  mín 0.13  máx 2.67
+registados:            50/50
+SQN resync:            0   cell selection failure: 11
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          21.1     55.2
+   ausf          8.6     42.7
+   mongod       16.3     98.3
+   nrf          37.9     31.6
+   nr-gnb        4.8     10.6
+   nr-ue         3.8     14.8
+   nssf          4.5     26.5
+   pcf           3.8     33.4
+   smf           9.9     33.6
+   udm          20.1     33.7
+   udr          20.1     33.9
+
+################ Free5GC, 100 UEs, corrida 7
+registo concluído:     n=100  média 0.87  mediana 0.41  p90 2.58  mín 0.27  máx 2.72
+registados:            100/100
+SQN resync:            0   cell selection failure: 22
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          47.6     76.3
+   ausf         13.3     42.2
+   mongod       48.5     98.9
+   nrf         101.5     32.2
+   nr-gnb       14.3     10.7
+   nr-ue        11.7     22.0
+   nssf          6.3     26.5
+   pcf          11.7     33.8
+   smf          19.8     34.5
+   udm          52.1     33.8
+   udr          56.6     33.8
+
+################ Free5GC, 10 UEs, corrida 8
+registo concluído:     n=10  média 0.32  mediana 0.08  p90 0.09  mín 0.07  máx 2.54
+registados:            10/10
+SQN resync:            0   cell selection failure: 1
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf           9.5     36.4
+   ausf          1.0     42.2
+   mongod        8.6     99.1
+   nrf          21.0     32.9
+   nr-gnb        1.0     10.6
+   nr-ue         1.0      9.0
+   nssf          1.0     26.0
+   pcf           1.0     33.7
+   smf           2.9     34.1
+   udm           6.7     33.4
+   udr           7.6     33.5
+
+################ Free5GC, 50 UEs, corrida 8
+registo concluído:     n=50  média 0.98  mediana 0.26  p90 2.69  mín 0.14  máx 2.69
+registados:            50/50
+SQN resync:            0   cell selection failure: 16
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          22.9     50.9
+   ausf          7.6     42.2
+   mongod       16.2     99.8
+   nrf          31.5     34.4
+   nr-gnb        4.8     10.6
+   nr-ue         4.8     14.8
+   nssf          2.7     26.1
+   pcf           2.9     34.1
+   smf           8.2     34.7
+   udm          21.0     33.5
+   udr          20.0     33.7
+
+################ Free5GC, 100 UEs, corrida 8
+registo concluído:     n=100  média 1.33  mediana 0.41  p90 2.68  mín 0.28  máx 2.80
+registados:            100/100
+SQN resync:            0   cell selection failure: 42
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          42.0     66.9
+   ausf          8.6     43.2
+   mongod       42.0    100.4
+   nrf          96.1     31.7
+   nr-gnb       15.2     10.7
+   nr-ue        14.3     21.9
+   nssf          5.6     26.1
+   pcf           7.5     34.1
+   smf          14.0     34.7
+   udm          42.0     33.6
+   udr          46.6     33.8
+
+################ Free5GC, 10 UEs, corrida 9
+registo concluído:     n=10  média 0.10  mediana 0.09  p90 0.12  mín 0.09  máx 0.12
+registados:            10/10
+SQN resync:            0   cell selection failure: 0
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf           9.5     33.9
+   ausf          1.9     43.2
+   mongod        9.5    100.6
+   nrf          28.6     32.3
+   nr-gnb        1.0     10.6
+   nr-ue         1.9      9.0
+   nssf          0.0     25.6
+   pcf           1.9     34.0
+   smf           2.9     33.8
+   udm           7.6     33.2
+   udr           7.6     33.5
+
+################ Free5GC, 50 UEs, corrida 9
+registo concluído:     n=50  média 0.88  mediana 0.19  p90 2.56  mín 0.12  máx 2.59
+registados:            50/50
+SQN resync:            0   cell selection failure: 15
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          20.0     48.6
+   ausf          6.7     43.6
+   mongod       15.2    101.1
+   nrf          29.5     33.4
+   nr-gnb        5.7     10.6
+   nr-ue         5.7     14.9
+   nssf          2.8     25.7
+   pcf           2.9     34.1
+   smf           8.3     34.3
+   udm          20.0     33.9
+   udr          19.1     34.2
+
+################ Free5GC, 100 UEs, corrida 9
+registo concluído:     n=100  média 1.09  mediana 0.40  p90 2.63  mín 0.28  máx 2.68
+registados:            100/100
+SQN resync:            0   cell selection failure: 32
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          45.3     69.4
+   ausf          8.6     43.7
+   mongod       46.2    101.4
+   nrf         102.5     33.7
+   nr-gnb       15.2     10.6
+   nr-ue        13.3     22.0
+   nssf          6.5     25.7
+   pcf          10.2     34.4
+   smf          18.5     34.7
+   udm          49.9     34.4
+   udr          49.9     34.9
+
+################ Free5GC, 10 UEs, corrida 10
+registo concluído:     n=10  média 0.08  mediana 0.08  p90 0.10  mín 0.07  máx 0.10
+registados:            10/10
+SQN resync:            0   cell selection failure: 0
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf           9.5     38.4
+   ausf          1.9     42.0
+   mongod        8.5    101.8
+   nrf          32.3     34.9
+   nr-gnb        1.0     10.7
+   nr-ue         1.9      9.0
+   nssf          0.0     25.7
+   pcf           1.0     34.5
+   smf           0.9     34.8
+   udm           9.5     32.9
+   udr           9.5     34.2
+
+################ Free5GC, 50 UEs, corrida 10
+registo concluído:     n=50  média 0.61  mediana 0.21  p90 2.56  mín 0.14  máx 2.58
+registados:            50/50
+SQN resync:            0   cell selection failure: 9
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          22.9     54.2
+   ausf          6.7     42.9
+   mongod       17.2    101.9
+   nrf          40.2     34.8
+   nr-gnb        4.8     10.7
+   nr-ue         4.8     14.8
+   nssf          2.7     25.9
+   pcf           2.7     33.9
+   smf           9.1     34.8
+   udm          22.0     34.1
+   udr          20.1     34.6
+
+################ Free5GC, 100 UEs, corrida 10
+registo concluído:     n=100  média 1.29  mediana 0.49  p90 2.67  mín 0.34  máx 2.79
+registados:            100/100
+SQN resync:            0   cell selection failure: 39
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          42.6     68.7
+   ausf          9.1     44.0
+   mongod       45.3    102.0
+   nrf          88.7     33.6
+   nr-gnb       13.3     10.6
+   nr-ue        13.3     22.1
+   nssf          5.4     25.9
+   pcf           7.2     34.5
+   smf          13.6     34.4
+   udm          47.1     34.4
+   udr          48.0     34.5
+

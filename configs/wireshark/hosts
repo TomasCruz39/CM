@@ -1,0 +1,16 @@
+# Nomes para as capturas do Open5GS. No Free5GC, alguns destes IPs pertencem a outras funções.
+127.0.0.1    gnb1-loopback
+127.0.0.4    smf
+127.0.0.5    amf
+127.0.0.7    upf
+127.0.0.10   nrf
+127.0.0.11   ausf
+127.0.0.12   udm
+127.0.0.13   pcf
+127.0.0.14   nssf
+127.0.0.15   bsf
+127.0.0.20   udr
+127.0.0.24   smf2
+127.0.0.27   upf2
+127.0.0.30   gnb2
+127.0.0.200  scp

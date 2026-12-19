@@ -1,0 +1,19 @@
+# gNB igual ao cm-gnb.yaml mas com TAC 7 (teste do NG Setup Failure, ponto 2)
+mcc: '001'
+mnc: '01'
+nci: '0x000000010'
+idLength: 32
+tac: 7
+linkIp: 127.0.0.1
+ngapIp: 127.0.0.1
+gtpIp: 127.0.0.1
+amfConfigs:
+  - address: 127.0.0.5     # NGAP do AMF (amf.yaml -> ngap.server)
+    port: 38412
+slices:
+  - sst: 1
+    sd: 0x010203
+  - sst: 2
+    sd: 0x112233
+ignoreStreamIds: true
+cellAccessType: nr

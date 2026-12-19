@@ -1,0 +1,126 @@
+# Ponto 7, parte A   2026-12-16 17:05:19   corrida 9
+# 12 CPUs, 14 GB de RAM. UERANSIM v3.4.0-9-g02672fc8. Patamares: 10 50 100, 20 s ligados
+
+################ Patamar de 10 UEs   2026-12-16 17:05:33
+# nr-ue -n 10 (todos ao mesmo tempo), IMSIs 001010000000101 a 001010000000110, 20 s ligados. Dados: evidencias/medicoes/p07_20261216_162629/corrida_9/patamar_10/
+
+== Registo (segundos desde o arranque do nr-ue)
+registo concluído:     n=10  média 0.30  mediana 0.05  p90 0.06  mín 0.04  máx 2.52
+sessão PDU:            n=10  média 0.34  mediana 0.07  p90 0.08  mín 0.06  máx 2.73
+com sessão PDU:        10/10   (todos ao fim de 3.1 s)
+reject/failure no log: 2
+no fim: AMF ran_ue=10  SMF ues_active=10  UPF sessões=10
+
+== CPU (% de um core) e RAM (MB) por processo: média e máximo durante a carga, RAM na base e máxima
+processo          cpu_med  cpu_max   ram_base    ram_max
+mongod                1.1      3.8       88.4       88.4
+nr-gnb                0.2      1.9       10.4       10.9
+nr-ue                 0.9      1.9        0.0        9.4
+open5gs-amfd          0.2      1.9       33.7       36.1
+open5gs-ausfd         0.0      0.9       26.1       26.1
+open5gs-bsfd          0.0      0.0       15.5       15.5
+open5gs-nrfd          0.0      0.0       22.7       22.7
+open5gs-nssfd         0.0      0.0       13.6       13.6
+open5gs-pcfd          0.1      1.9       32.3       32.4
+open5gs-scpd          0.3      6.6       54.6       54.6
+open5gs-seppd         0.0      0.0       18.8       18.8
+open5gs-smfd          0.1      1.9       54.0       56.7
+open5gs-udmd          0.2      2.8       41.4       41.4
+open5gs-udrd          0.1      0.9       31.1       31.1
+open5gs-upfd          0.0      0.0       35.0       35.2
+
+== Containers do NMS (docker stats)
+container               cpu_med  cpu_max   ram_base    ram_max
+genieacs                    0.4      2.3      678.3      680.5
+open5gs-grafana             1.0      2.4      137.0      137.3
+open5gs-nms-backend        17.2     54.4      109.4      110.7
+open5gs-nms-frontend        0.2      2.3       28.3       29.2
+open5gs-nms-nginx           0.0      0.0        7.4        8.1
+open5gs-prometheus          0.5      0.8       36.6       37.6
+sasbench                    0.0      0.1       23.5       23.9
+
+== API da página RAN (/api/interface-status), de 5 em 5 s, durante a carga
+pedidos 5  média 0.069 s  máx 0.077 s  UEs na última resposta 10
+
+################ Patamar de 50 UEs   2026-12-16 17:06:09
+# nr-ue -n 50 (todos ao mesmo tempo), IMSIs 001010000000101 a 001010000000150, 20 s ligados. Dados: evidencias/medicoes/p07_20261216_162629/corrida_9/patamar_50/
+
+== Registo (segundos desde o arranque do nr-ue)
+registo concluído:     n=50  média 0.79  mediana 0.24  p90 2.56  mín 0.17  máx 2.57
+sessão PDU:            n=50  média 0.86  mediana 0.33  p90 2.59  mín 0.19  máx 2.59
+com sessão PDU:        50/50   (todos ao fim de 3.1 s)
+reject/failure no log: 13
+no fim: AMF ran_ue=50  SMF ues_active=50  UPF sessões=50
+
+== CPU (% de um core) e RAM (MB) por processo: média e máximo durante a carga, RAM na base e máxima
+processo          cpu_med  cpu_max   ram_base    ram_max
+mongod                2.0     16.1       88.4       88.4
+nr-gnb                0.8     10.4       10.4       11.0
+nr-ue                 4.1      7.5        0.0       16.9
+open5gs-amfd          0.8     14.2       33.3       39.4
+open5gs-ausfd         0.2      3.8       26.1       26.3
+open5gs-bsfd          0.0      0.9       15.5       15.5
+open5gs-nrfd          0.0      0.0       22.8       22.8
+open5gs-nssfd         0.0      0.0       13.6       13.6
+open5gs-pcfd          0.4      5.7       32.4       32.6
+open5gs-scpd          1.4     24.7       54.6       54.7
+open5gs-seppd         0.0      0.0       18.8       18.8
+open5gs-smfd          0.6      9.5       53.7       61.4
+open5gs-udmd          0.6     10.4       41.4       41.6
+open5gs-udrd          0.4      5.7       31.1       31.5
+open5gs-upfd          0.1      0.9       34.9       35.8
+
+== Containers do NMS (docker stats)
+container               cpu_med  cpu_max   ram_base    ram_max
+genieacs                    0.6      2.3      678.9      681.2
+open5gs-grafana             0.8      1.0      137.0      137.5
+open5gs-nms-backend        12.5     50.3      111.7      112.1
+open5gs-nms-frontend        0.2      2.5       28.5       29.4
+open5gs-nms-nginx           0.0      0.0        7.4        8.3
+open5gs-prometheus          0.5      0.7       36.6       37.9
+sasbench                    0.0      0.0       23.8       24.5
+
+== API da página RAN (/api/interface-status), de 5 em 5 s, durante a carga
+pedidos 5  média 0.082 s  máx 0.141 s  UEs na última resposta 50
+
+################ Patamar de 100 UEs   2026-12-16 17:06:46
+# nr-ue -n 100 (todos ao mesmo tempo), IMSIs 001010000000101 a 001010000000200, 20 s ligados. Dados: evidencias/medicoes/p07_20261216_162629/corrida_9/patamar_100/
+
+== Registo (segundos desde o arranque do nr-ue)
+registo concluído:     n=100  média 0.89  mediana 0.58  p90 2.59  mín 0.38  máx 2.65
+sessão PDU:            n=100  média 0.97  mediana 0.68  p90 2.63  mín 0.43  máx 2.66
+com sessão PDU:        100/100   (todos ao fim de 3.1 s)
+reject/failure no log: 18
+no fim: AMF ran_ue=100  SMF ues_active=100  UPF sessões=100
+
+== CPU (% de um core) e RAM (MB) por processo: média e máximo durante a carga, RAM na base e máxima
+processo          cpu_med  cpu_max   ram_base    ram_max
+mongod                2.7     28.2       88.4       88.4
+nr-gnb                1.8     26.3       10.3       11.0
+nr-ue                 7.5     12.1        0.0       26.1
+open5gs-amfd          2.0     31.0       33.4       44.2
+open5gs-ausfd         0.4      7.5       26.3       26.8
+open5gs-bsfd          0.1      0.9       15.5       15.6
+open5gs-nrfd          0.0      0.9       22.9       22.9
+open5gs-nssfd         0.0      0.0       13.6       13.6
+open5gs-pcfd          0.7      9.4       32.6       33.2
+open5gs-scpd          3.0     43.2       54.7       54.7
+open5gs-seppd         0.0      0.0       18.8       18.8
+open5gs-smfd          1.1     12.2       53.7       63.3
+open5gs-udmd          1.4     21.6       41.6       42.1
+open5gs-udrd          0.7     11.3       31.5       32.1
+open5gs-upfd          0.2      1.8       35.0       36.7
+
+== Containers do NMS (docker stats)
+container               cpu_med  cpu_max   ram_base    ram_max
+genieacs                    0.4      1.3      679.5      681.5
+open5gs-grafana             1.0      4.5      137.0      139.1
+open5gs-nms-backend        16.7     44.4      108.8      112.9
+open5gs-nms-frontend        0.2      2.4       28.6       29.8
+open5gs-nms-nginx           0.0      0.0        7.4        8.3
+open5gs-prometheus          0.4      0.6       36.6       37.4
+sasbench                    0.8      9.3       24.1       25.9
+
+== API da página RAN (/api/interface-status), de 5 em 5 s, durante a carga
+pedidos 5  média 0.078 s  máx 0.095 s  UEs na última resposta 100
+

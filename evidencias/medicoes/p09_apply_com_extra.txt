@@ -1,0 +1,32 @@
+Apply no NMS com o extra do ponto 9 ligado (UPF por slice), 16/12/2026
+Passos: upf_por_slice.sh ligar; demoB.sh com UE12=ue12-sl2; no NMS, Configuration > SMF, MTU alterado e reposto, Apply Changes
+(o botão só fica ativo depois de uma alteração: disabled={applying || !dirty} em ConfigPage.tsx).
+
+== Antes do Apply (19:4x UTC)
+SMF 127.0.0.4  (original): imsi-001010000000011 10.45.0.3 slice 1; imsi-001010000000021 10.45.0.4 slice 1
+SMF 127.0.0.24 (SMF2):     imsi-001010000000012 10.46.0.2 slice 2
+open5gs-smfd, smf2d, upf2d: active; mmed, sgwcd (4G): inactive
+
+== Ficheiros reescritos pelo Apply (sha256 diferente)
+ausf bsf hss mme nssf pcf pcrf scp sepp1 sgwc sgwu smf udm udr upf (.yaml)
+Diferenças vistas (backup do NMS /etc/open5gs/backups/config/2026-12-16-1445 contra o atual): só comentários e formatação.
+smf.yaml: perde o comentário da 1.ª linha e a quebra de linha final; o 'info' continua só com o slice 1/010203.
+smf2.yaml e upf2.yaml: não mexidos (o NMS não os conhece).
+
+== Serviços depois do Apply (log do backend: "Restarting service" ... "Apply complete", success true)
+Reiniciados: os da lista fixa do NMS (nrf, scp, amf, smf, upf, ...), e também mme, sgwc, sgwu, hss, pcrf (o 4G volta a ficar active).
+open5gs-smf2d e open5gs-upf2d: não reiniciados (ActiveEnterTimestamp 19:33:08, antes do Apply), continuam active.
+O SMF2 volta a registar-se no NRF reiniciado: nf-instances?nf-type=SMF dá 2 SMFs.
+
+== Sessões depois do Apply
+AMF /gnb-info: [] (os gNBs do UERANSIM perdem o SCTP com o AMF reiniciado e não voltam a ligar)
+SMF original: sem sessões (reiniciado)
+SMF2: ainda com imsi-001010000000012 10.46.0.2 (sessão órfã: o AMF já não a conhece)
+
+Conclusão: o Apply não estraga o extra (o smf.yaml continua só com o slice 1, o SMF2 e a UPF2 continuam a correr e registados),
+mas desliga toda a RAN, deixa uma sessão órfã no SMF2 e volta a arrancar o 4G.
+
+== UEs ligados outra vez depois do Apply (demoB.sh, UE12=ue12-sl2)
+SMF 127.0.0.4:  imsi-001010000000011 10.45.0.2 slice 1 UPF 127.0.0.7; imsi-001010000000021 10.45.0.3 slice 1 UPF 127.0.0.7
+SMF 127.0.0.24: imsi-001010000000012 10.46.0.3 slice 2 UPF 127.0.0.27 (a sessão órfã 10.46.0.2 desapareceu com o novo registo)
+O extra continua a funcionar depois do Apply; basta voltar a ligar os gNBs e os UEs.

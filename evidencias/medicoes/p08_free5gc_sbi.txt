@@ -1,0 +1,8 @@
+14/12/2026 · Free5GC 4.3.0 · UE11 · gNB1 e uma sessão PDU aceite
+TCP 8000 interpretada como HTTP/2. Captura em lo na VM do laboratório.
+Trama	Origem IP	Destino IP	Caminho HTTP/2
+232	127.0.0.1	127.0.0.9	/nausf-auth/v1/ue-authentications
+267	127.0.0.1	127.0.0.3	/nudm-ueau/v1/suci-teste/security-information/generate-auth-data
+371	127.0.0.1	127.0.0.9	/nausf-auth/v1/ue-authentications
+400	127.0.0.1	127.0.0.3	/nudm-ueau/v1/suci-teste/security-information/generate-auth-data
+980	127.0.0.1	127.0.0.2	/nsmf-pdusession/v1/sm-contexts

@@ -1,0 +1,47 @@
+Estatística do ponto 4: open5gs, N=10, T=10 s, 2026-12-15 17:47:24, UERANSIM v3.4.0-9-g02672fc8
+ue11: IP 10.45.0.2
+ue12: IP 10.45.0.3
+ue21: IP 10.45.0.4
+== Latência: 100 pings por caminho (RTT em ms)
+   internet: 100 respostas
+   mesmo_gnb: 100 respostas
+   gnbs_diferentes: 100 respostas
+== Débito: 10 repetições de 10 s por UE (TCP UL/DL; UDP a 2xAMBR com os troços)
+   repetição 1/10 feita (17:50:28)
+   repetição 2/10 feita (17:52:29)
+   repetição 3/10 feita (17:54:29)
+   repetição 4/10 feita (17:56:30)
+   repetição 5/10 feita (17:58:30)
+   repetição 6/10 feita (18:00:30)
+   repetição 7/10 feita (18:02:31)
+   repetição 8/10 feita (18:04:31)
+   repetição 9/10 feita (18:06:32)
+   repetição 10/10 feita (18:08:32)
+== Varrimento do AMBR do UE11 (UL = DL): 1 5 10 20 50 100 200 Mbps, 5 repetições cada
+ue11: IP 10.45.0.5
+   AMBR 1 Mbps feito (18:10:14)
+ue11: IP 10.45.0.6
+   AMBR 5 Mbps feito (18:11:55)
+ue11: IP 10.45.0.7
+   AMBR 10 Mbps feito (18:13:46)
+ue11: IP 10.45.0.8
+   AMBR 20 Mbps feito (18:15:27)
+ue11: IP 10.45.0.9
+   AMBR 50 Mbps feito (18:17:09)
+ue11: IP 10.45.0.10
+   AMBR 100 Mbps feito (18:18:50)
+ue11: IP 10.45.0.11
+   AMBR 200 Mbps feito (18:20:32)
+== QER enviados pelo SMF (IP do UE, UL/DL MBR em kbps), por ordem
+   10.45.0.2	10000	20000
+   10.45.0.3	100000	200000
+   10.45.0.4	1000	2000
+   10.45.0.5	1000	1000
+   10.45.0.6	5000	5000
+   10.45.0.7	10000	10000
+   10.45.0.8	20000	20000
+   10.45.0.9	50000	50000
+   10.45.0.10	100000	100000
+   10.45.0.11	200000	200000
+Linhas no CSV: 680   Resultado em evidencias/medicoes/p04_estatistica_open5gs_20261215_174724.csv
+UE11 reposto (10/20 Mbps)

@@ -1,0 +1,7 @@
+Ponto 3: 100 subscritores pela WebUI do Open5GS 2.8.0 (POST /api/db/Subscriber, o pedido do botão SAVE), 2026-12-15 19:04, scripts/webui_100.py
+Sem o tempo de preencher o formulário. Servidor = CPU do processo node da WebUI (user/sys, /proc).
+WebUI N=100  real=1.645 s  servidor: user=1.58 s sys=0.12 s  (16.4 ms por subscritor)
+WebUI N=100  real=1.351 s  servidor: user=1.20 s sys=0.09 s  (13.5 ms por subscritor)
+WebUI N=100  real=1.594 s  servidor: user=1.38 s sys=0.12 s  (15.9 ms por subscritor)
+WebUI N=100  real=1.425 s  servidor: user=1.19 s sys=0.10 s  (14.2 ms por subscritor)
+WebUI N=100  real=1.250 s  servidor: user=0.97 s sys=0.12 s  (12.5 ms por subscritor)

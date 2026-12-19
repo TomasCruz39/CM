@@ -1,0 +1,3 @@
+privileged=true pid=host network=host
+dentro do container sou root na máquina lumen
+consigo ler o /etc/shadow da máquina

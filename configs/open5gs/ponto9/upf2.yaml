@@ -1,0 +1,22 @@
+# UPF2 do extra do ponto 9: só recebe sessões do SMF2 (slice 2/112233), pool 10.46.0.0/16 na ogstun2
+logger:
+  file:
+    path: /var/log/open5gs/upf2.log
+global:
+  max:
+    ue: 1024
+upf:
+  pfcp:
+    server:
+      - address: 127.0.0.27
+  gtpu:
+    server:
+      - address: 127.0.0.27
+  session:
+    - subnet: 10.46.0.0/16
+      gateway: 10.46.0.1
+      dev: ogstun2
+  metrics:
+    server:
+      - address: 127.0.0.27
+        port: 9090

@@ -1,0 +1,24 @@
+Estatística do ponto 4: free5gc, N=10, T=10 s, 2026-12-15 18:20:44, UERANSIM v3.4.0-9-g02672fc8
+ue11: IP 10.60.0.1
+ue12: IP 10.60.0.2
+ue21: IP 10.60.0.3
+== Latência: 100 pings por caminho (RTT em ms)
+   internet: 100 respostas
+   mesmo_gnb: 100 respostas
+   gnbs_diferentes: 100 respostas
+== Débito: 10 repetições de 10 s por UE (TCP UL/DL; UDP a 2xAMBR com os troços)
+   repetição 1/10 feita (18:23:49)
+   repetição 2/10 feita (18:25:50)
+   repetição 3/10 feita (18:27:50)
+   repetição 4/10 feita (18:29:50)
+   repetição 5/10 feita (18:31:51)
+   repetição 6/10 feita (18:33:51)
+   repetição 7/10 feita (18:35:52)
+   repetição 8/10 feita (18:37:52)
+   repetição 9/10 feita (18:39:53)
+   repetição 10/10 feita (18:41:53)
+== QER enviados pelo SMF (IP do UE, UL/DL MBR em kbps), por ordem
+   10.60.0.1,10.60.0.1	10000	20000
+   10.60.0.2,10.60.0.2	100000	200000
+   10.60.0.3,10.60.0.3	1000	2000
+Linhas no CSV: 540   Resultado em evidencias/medicoes/p04_estatistica_free5gc_20261215_182044.csv

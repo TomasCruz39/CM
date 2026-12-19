@@ -1,0 +1,25 @@
+Accounting do NMS: 2026-12-16 15:52:18, iperf3 -n 20M por sentido entre UEs, 1000 pings de 1000 bytes para 8.8.8.8
+
+== Fase A: UE11 com IP 10.45.0.5 (da pool, como no guião)
+   à espera que o NMS reconcilie as regras (corre de 60 em 60 s)...
+-- Regras nftables do NMS:
+-- Entre UEs (iperf3): enviados up 20971520, down 20971520 bytes de dados
+   contado pelo NMS: up 0, down 0 bytes IP; a ogstun recebeu 0 bytes
+-- Para a internet (ping): 1000 pedidos e 1000 respostas = 1028000 bytes IP up, 1028000 down
+   contado pelo NMS: up 0, down 0 bytes IP
+-- Métricas do NMS para o Prometheus (o Traffic History lê-as daqui):
+   (nenhuma para o UE11)
+
+== Fase B: UE11 com IP 10.45.0.200 (fixo na ficha)
+   à espera que o NMS reconcilie as regras (corre de 60 em 60 s)...
+-- Regras nftables do NMS:
+   ip saddr 10.45.0.200 counter packets 0 bytes 0 comment "up_001010000000011"
+   ip daddr 10.45.0.200 counter packets 0 bytes 0 comment "down_001010000000011"
+-- Entre UEs (iperf3): enviados up 20971520, down 20971520 bytes de dados
+   contado pelo NMS: up 0, down 0 bytes IP; a ogstun recebeu 0 bytes
+-- Para a internet (ping): 1000 pedidos e 1000 respostas = 1028000 bytes IP up, 1028000 down
+   contado pelo NMS: up 1028000, down 1028000 bytes IP
+-- Métricas do NMS para o Prometheus (o Traffic History lê-as daqui):
+   open5gs_subscriber_up_bytes_total{imsi="001010000000011"} 1028000
+   open5gs_subscriber_down_bytes_total{imsi="001010000000011"} 1028000
+UE11 reposto (IP da pool)

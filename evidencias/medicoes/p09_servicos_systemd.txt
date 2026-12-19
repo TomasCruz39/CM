@@ -1,0 +1,23 @@
+  UNIT                        LOAD   ACTIVE SUB     DESCRIPTION
+  open5gs-amfd.service        loaded active running Open5GS open5gs-amfd daemon
+  open5gs-ausfd.service       loaded active running Open5GS open5gs-ausfd daemon
+  open5gs-bsfd.service        loaded active running Open5GS open5gs-bsfd daemon
+  open5gs-mongo-ready.service loaded active exited  Wait for MongoDB to actually answer before starting Open5GS NFs
+  open5gs-nrfd.service        loaded active running Open5GS open5gs-nrfd daemon
+  open5gs-nssfd.service       loaded active running Open5GS open5gs-nssfd daemon
+  open5gs-pcfd.service        loaded active running Open5GS open5gs-pcfd daemon
+  open5gs-scpd.service        loaded active running Open5GS open5gs-scpd daemon
+  open5gs-seppd.service       loaded active running Open5GS open5gs-seppd daemon
+  open5gs-smf2d.service       loaded active running Open5GS SMF2 (extra do ponto 9)
+  open5gs-smfd.service        loaded active running Open5GS open5gs-smfd daemon
+  open5gs-udmd.service        loaded active running Open5GS open5gs-udmd daemon
+  open5gs-udrd.service        loaded active running Open5GS open5gs-udrd daemon
+  open5gs-upf2d.service       loaded active running Open5GS UPF2 (extra do ponto 9)
+  open5gs-upfd.service        loaded active running Open5GS open5gs-upfd daemon
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+15 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'.

@@ -1,0 +1,125 @@
+Ponto 4: topologia do guião   2026-12-13 13:27:42   Free5GC v4.3.0   UERANSIM v3.4.0-9-g02672fc8
+
+== Subscritores no MongoDB (AMBR UL/DL e slices)
+   imsi-001010000000011  UE-AMBR 10 Mbps/20 Mbps  slices 1/010203
+   imsi-001010000000012  UE-AMBR 100 Mbps/200 Mbps  slices 1/010203 e 2/112233
+   imsi-001010000000021  UE-AMBR 1 Mbps/2 Mbps  slices 1/010203
+
+== gNBs
+gnb1 (f5gc-gnb1.yaml): NG Setup OK
+gnb2 (f5gc-gnb2.yaml): NG Setup OK
+
+== UEs (UE11 e UE12 no gNB1, UE21 no gNB2)
+ue11 (p04-ue11.yaml): IMSI 001010000000011, IP 10.60.0.1, namespace ueransim-001010000000011-internet-psi1
+ue12 (p04-ue12-sl1.yaml): IMSI 001010000000012, IP 10.60.0.2, namespace ueransim-001010000000012-internet-psi1
+ue21 (p04-ue21.yaml): IMSI 001010000000021, IP 10.60.0.3, namespace ueransim-001010000000021-internet-psi1
+UEs ligados a cada gNB (nr-cli ... ue-count):
+   UERANSIM-gnb-1-1-1: 2
+   UERANSIM-gnb-1-1-2: 1
+
+== 1. UE11 -> internet (8.8.8.8)
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=127 time=19.3 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=127 time=17.8 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=127 time=18.2 ms
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+
+== 2. UE11 -> UE12 (10.60.0.2), os dois no gNB1
+64 bytes from 10.60.0.2: icmp_seq=1 ttl=63 time=1.49 ms
+64 bytes from 10.60.0.2: icmp_seq=2 ttl=63 time=1.95 ms
+64 bytes from 10.60.0.2: icmp_seq=3 ttl=63 time=2.13 ms
+3 packets transmitted, 3 received, 0% packet loss, time 1003ms
+-- GTP-U visto em lo (127.0.0.1 = gNB1, 127.0.0.30 = gNB2, 127.0.0.8 = UPF, 127.0.0.27 = UPF2 do extra do ponto 9):
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 128
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 128
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 128
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+
+== 3. UE12 -> UE21 (10.60.0.3), gNBs diferentes
+64 bytes from 10.60.0.3: icmp_seq=1 ttl=63 time=1.75 ms
+64 bytes from 10.60.0.3: icmp_seq=2 ttl=63 time=1.89 ms
+64 bytes from 10.60.0.3: icmp_seq=3 ttl=63 time=1.44 ms
+3 packets transmitted, 3 received, 0% packet loss, time 1003ms
+-- GTP-U visto em lo (127.0.0.1 = gNB1, 127.0.0.30 = gNB2, 127.0.0.8 = UPF, 127.0.0.27 = UPF2 do extra do ponto 9):
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.30.2152: UDP, length 100
+127.0.0.30.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.30.2152: UDP, length 128
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 128
+127.0.0.1.2152 > 127.0.0.30.2152: UDP, length 100
+127.0.0.30.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.30.2152: UDP, length 128
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+
+== 4. Débito por UE (iperf3 de 10 s contra 192.168.75.128, servidor na VM)
+UE    AMBR UL/DL     TCP UL                   TCP DL                   UDP UL (2xAMBR oferecido)          UDP DL (2xAMBR oferecido)         
+ue11  10/20 Mbps     10.5 Mbits/sec           21.0 Mbits/sec           10.8 Mbits/sec perda (46%)         21.6 Mbits/sec perda (46%)        
+ue12  100/200 Mbps   106 Mbits/sec            212 Mbits/sec            108 Mbits/sec perda (46%)          215 Mbits/sec perda (46%)         
+ue21  1/2 Mbps       1.05 Mbits/sec           1.99 Mbits/sec           1.08 Mbits/sec perda (46%)         2.15 Mbits/sec perda (46%)        
+
+== 4b. Quem corta o excesso? UDP a 2xAMBR, Mbps medidos em cada troço (contadores do kernel)
+Uplink:   UE -> gNB (rádio) -> UPF (N3) -> servidor.   Downlink: servidor -> UPF -> gNB (N3) -> UE (rádio).
+Se no downlink a UPF mandar ao gNB mais do que o AMBR, quem limita é o gNB do UERANSIM e não a UPF.
+UE    sentido  AMBR   oferecido  UE->gNB        gNB->UPF       UPF->gNB       gNB->UE        recebido
+ue11  UL       10     20         21.2           11.3           0.0            0.0            10.8 Mbits/sec perda (46%)
+ue11  DL       20     40         0.0            0.0            42.1           22.9           21.5 Mbits/sec perda (46%)
+ue12  UL       100    200        212.2          113.5          0.0            0.0            108 Mbits/sec perda (46%)
+ue12  DL       200    400        0.0            0.0            421.4          228.7          216 Mbits/sec perda (46%)
+ue21  UL       1      2          2.1            1.1            0.0            0.0            1.08 Mbits/sec perda (46%)
+ue21  DL       2      4          0.0            0.0            4.2            2.3            2.15 Mbits/sec perda (46%)
+
+== 5. UE12 muda do slice 1/010203 para o 2/112233
+ue12 (p04-ue12-sl2.yaml): IMSI 001010000000012, IP 10.61.0.1, namespace ueransim-001010000000012-internet-psi1
+IP do UE12: 10.60.0.2 no slice 1  ->  10.61.0.1 no slice 2
+UE12 no slice 2 -> internet (por que UPF sai?):
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=127 time=35.4 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=127 time=27.3 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=127 time=20.2 ms
+3 packets transmitted, 3 received, 0% packet loss, time 1002ms
+-- GTP-U visto em lo (127.0.0.1 = gNB1, 127.0.0.30 = gNB2, 127.0.0.8 = UPF, 127.0.0.27 = UPF2 do extra do ponto 9):
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+
+
+== 6. UE11 (slice 1) -> UE12 (slice 2, 10.61.0.1)
+64 bytes from 10.61.0.1: icmp_seq=1 ttl=63 time=1.69 ms
+64 bytes from 10.61.0.1: icmp_seq=2 ttl=63 time=1.88 ms
+64 bytes from 10.61.0.1: icmp_seq=3 ttl=63 time=1.84 ms
+3 packets transmitted, 3 received, 0% packet loss, time 1002ms
+-- GTP-U visto em lo (127.0.0.1 = gNB1, 127.0.0.30 = gNB2, 127.0.0.8 = UPF, 127.0.0.27 = UPF2 do extra do ponto 9):
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 128
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 128
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 128
+127.0.0.1.2152 > 127.0.0.1.2152: UDP, length 100
+127.0.0.1.2152 > 127.0.0.8.2152: UDP, length 100
+
+== 7. PFCP: o Session-AMBR que o SMF manda à UPF (Create QER no Session Establishment, MBR em kbps)
+Captura: evidencias/capturas/p04_free5gc_pfcp_20261213_132742.pcap
+IP do UE     UE                       UL MBR     DL MBR
+10.60.0.1    ue11 (p04-ue11.yaml)     10000      20000
+10.60.0.2    ue12 (p04-ue12-sl1.yaml) 100000     200000
+10.60.0.3    ue21 (p04-ue21.yaml)     1000       2000
+10.61.0.1    ue12 (p04-ue12-sl2.yaml) 100000     200000
+
+Resultado em evidencias/medicoes/p04_free5gc_testes_20261213_132742.txt   (logs do gNB e dos UEs em /tmp/p04.GBNRGX)

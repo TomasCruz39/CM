@@ -1,0 +1,13 @@
+# Ponto 7, parte B   2026-12-15 20:18:49
+# 12 CPUs. 20 UEs ligados (IMSIs 001010000000101 em diante); K clientes iperf3 TCP sem limite, 20 s, para 10.45.0.1.
+# Dados: evidencias/medicoes/p07_iperf_20261215_201530/
+
+UEs    sentido   total Mbit/s   CPU média (% de um core) dos processos mais carregados
+1      uplink          1008.1   nr-gnb 258%   nr-ue 181%   upfd 92%   iperf3 37%   mongod 1%   
+1      downlink         867.3   nr-ue 268%   nr-gnb 261%   upfd 97%   iperf3 41%   mongod 1%   
+5      uplink           868.3   nr-ue 277%   nr-gnb 263%   upfd 93%   iperf3 51%   mongod 1%   
+5      downlink         952.3   nr-ue 327%   nr-gnb 283%   upfd 99%   iperf3 39%   mongod 1%   
+10     uplink           822.4   nr-ue 299%   nr-gnb 253%   upfd 94%   iperf3 54%   mongod 1%   
+10     downlink         833.4   nr-ue 321%   nr-gnb 275%   upfd 98%   iperf3 40%   mongod 1%   
+20     uplink           853.5   nr-ue 347%   nr-gnb 248%   upfd 88%   iperf3 56%   mongod 1%   
+20     downlink         838.3   nr-ue 342%   nr-gnb 268%   upfd 98%   iperf3 36%   mongod 1%   

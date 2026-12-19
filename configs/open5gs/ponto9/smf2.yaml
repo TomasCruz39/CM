@@ -1,0 +1,46 @@
+# SMF2 do extra do ponto 9: serve só o slice 2/112233 e usa a UPF2 (pool 10.46.0.0/16).
+# O NRF escolhe o SMF pelo S-NSSAI (smf.info); o SMF escolhe a UPF (aqui só há uma).
+# Sem freeDiameter: só serve para o 4G (Gx/Gy) e o do SMF original já ocupa a porta.
+logger:
+  file:
+    path: /var/log/open5gs/smf2.log
+global:
+  max:
+    ue: 1024
+smf:
+  sbi:
+    server:
+      - address: 127.0.0.24
+        port: 7777
+    client:
+      scp:
+        - uri: http://127.0.0.200:7777
+  pfcp:
+    server:
+      - address: 127.0.0.24
+    client:
+      upf:
+        - address: 127.0.0.27
+  gtpc:
+    server:
+      - address: 127.0.0.24
+  gtpu:
+    server:
+      - address: 127.0.0.24
+  metrics:
+    server:
+      - address: 127.0.0.24
+        port: 9090
+  session:
+    - subnet: 10.46.0.0/16
+      gateway: 10.46.0.1
+  dns:
+    - 8.8.8.8
+    - 8.8.4.4
+  mtu: 1400
+  info:
+    - s_nssai:
+        - sst: 2
+          sd: 112233
+          dnn:
+            - internet

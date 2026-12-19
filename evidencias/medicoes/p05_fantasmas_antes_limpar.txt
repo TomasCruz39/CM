@@ -1,0 +1,20 @@
+# Sessões fantasma depois de medir_aparecer_nms.sh (15 UEs parados com kill)   2026-12-13 16:16:24
+# Só o UE 001 está realmente ligado
+ran_ue                               1
+amf_session                          11
+ues_active                           11
+pfcp_sessions_active                 11
+fivegs_upffunction_upf_sessionnbr    11
+
+# AMF ue-info: supi e cm_state
+imsi-001010000000001 connected registered
+imsi-001010000000101 idle registered
+imsi-001010000000102 idle registered
+imsi-001010000000103 idle registered
+imsi-001010000000104 idle registered
+imsi-001010000000105 idle registered
+imsi-001010000000106 idle registered
+imsi-001010000000107 idle registered
+imsi-001010000000108 idle registered
+imsi-001010000000109 idle registered
+imsi-001010000000110 idle registered

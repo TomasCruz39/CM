@@ -1,0 +1,32 @@
+[
+  {
+    "ues": 10,
+    "limite_s": 45,
+    "pedidos": 10,
+    "registos": 10,
+    "sessoes_pdu": 10,
+    "pedidos_pfcp": 10,
+    "respostas_pfcp": 10,
+    "perdas_na_captura": 0
+  },
+  {
+    "ues": 50,
+    "limite_s": 45,
+    "pedidos": 50,
+    "registos": 50,
+    "sessoes_pdu": 50,
+    "pedidos_pfcp": 50,
+    "respostas_pfcp": 50,
+    "perdas_na_captura": 0
+  },
+  {
+    "ues": 100,
+    "limite_s": 45,
+    "pedidos": 100,
+    "registos": 100,
+    "sessoes_pdu": 100,
+    "pedidos_pfcp": 100,
+    "respostas_pfcp": 100,
+    "perdas_na_captura": 0
+  }
+]

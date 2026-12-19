@@ -1,0 +1,199 @@
+{"t": 0.254, "evento": "data", "valor": "2026-12-14T01:50:47.057+00:00"}
+{"t": 0.255, "evento": "alvo_ping", "valor": "8.8.8.8"}
+{"t": 0.294, "evento": "nms_antes_da_falha", "valor": {"state": "active", "active": true, "pid": 59155}}
+{"t": 0.306, "evento": "websocket", "valor": "ligado"}
+{"t": 0.345, "evento": "ping_existente", "valor": "resposta"}
+{"t": 0.637, "evento": "ping_existente", "valor": "resposta"}
+{"t": 0.93, "evento": "ping_existente", "valor": "resposta"}
+{"t": 1.222, "evento": "ping_existente", "valor": "resposta"}
+{"t": 1.515, "evento": "ping_existente", "valor": "resposta"}
+{"t": 1.807, "evento": "ping_existente", "valor": "resposta"}
+{"t": 2.102, "evento": "ping_existente", "valor": "resposta"}
+{"t": 2.394, "evento": "ping_existente", "valor": "resposta"}
+{"t": 2.692, "evento": "ping_existente", "valor": "resposta"}
+{"t": 2.985, "evento": "ping_existente", "valor": "resposta"}
+{"t": 3.277, "evento": "ping_existente", "valor": "resposta"}
+{"t": 3.501, "evento": "injecao", "valor": "nms"}
+{"t": 3.573, "evento": "ping_existente", "valor": "resposta"}
+{"t": 3.655, "evento": "evento_principal", "valor": {"service": "smf", "event": {"type": "pdu_session_down", "imsi": "001010000000001", "apn": "internet"}, "message": "[smf] INFO: Removed Session: UE IMSI:[imsi-001010000000001] DNN:[internet:1] IPv4:[10.45.0.2] IPv6:[] (../src/smf/context.c:2037)"}}
+{"t": 3.655, "evento": "evento_principal", "valor": {"service": "smf", "event": {"type": "pdu_session_down", "imsi": "001010000000011", "apn": "internet"}, "message": "[smf] INFO: Removed Session: UE IMSI:[imsi-001010000000011] DNN:[internet:1] IPv4:[10.45.0.5] IPv6:[] (../src/smf/context.c:2037)"}}
+{"t": 3.67, "evento": "comando", "valor": "Service smf stop successful"}
+{"t": 3.675, "evento": "inicio_novo_ue", "valor": "001010000000011"}
+{"t": 3.753, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 3.867, "evento": "ping_existente", "valor": "resposta"}
+{"t": 3.946, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "ue_register", "imsi": "001010000000011"}, "message": "[gmm] INFO: [imsi-001010000000011] Registration complete (../src/amf/gmm-sm.c:3165)"}}
+{"t": 4.159, "evento": "ping_existente", "valor": "resposta"}
+{"t": 4.315, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 4.455, "evento": "ping_existente", "valor": "resposta"}
+{"t": 4.743, "evento": "nms_interface", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 4.75, "evento": "ping_existente", "valor": "resposta"}
+{"t": 4.854, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 5.043, "evento": "ping_existente", "valor": "resposta"}
+{"t": 5.335, "evento": "ping_existente", "valor": "resposta"}
+{"t": 5.391, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 5.629, "evento": "ping_existente", "valor": "resposta"}
+{"t": 5.93, "evento": "ping_existente", "valor": "resposta"}
+{"t": 5.936, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 6.221, "evento": "ping_existente", "valor": "resposta"}
+{"t": 6.477, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 6.517, "evento": "ping_existente", "valor": "resposta"}
+{"t": 6.81, "evento": "ping_existente", "valor": "resposta"}
+{"t": 7.019, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 7.102, "evento": "ping_existente", "valor": "resposta"}
+{"t": 7.395, "evento": "ping_existente", "valor": "resposta"}
+{"t": 7.558, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 7.688, "evento": "ping_existente", "valor": "resposta"}
+{"t": 7.981, "evento": "ping_existente", "valor": "resposta"}
+{"t": 8.099, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 8.273, "evento": "ping_existente", "valor": "resposta"}
+{"t": 8.566, "evento": "ping_existente", "valor": "resposta"}
+{"t": 8.65, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 8.86, "evento": "ping_existente", "valor": "resposta"}
+{"t": 9.157, "evento": "ping_existente", "valor": "resposta"}
+{"t": 9.211, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 9.45, "evento": "ping_existente", "valor": "resposta"}
+{"t": 9.822, "evento": "nms_interface", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 9.874, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 9.897, "evento": "ping_existente", "valor": "resposta"}
+{"t": 10.19, "evento": "ping_existente", "valor": "resposta"}
+{"t": 10.412, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 10.482, "evento": "ping_existente", "valor": "resposta"}
+{"t": 10.775, "evento": "ping_existente", "valor": "resposta"}
+{"t": 10.914, "evento": "novo_ue_antes_repor_servico", "valor": {"registo": true, "pdu": false}}
+{"t": 10.914, "evento": "inicio_recuperacao_manual", "valor": "smf"}
+{"t": 10.943, "evento": "fim_recuperacao_manual", "valor": "smf"}
+{"t": 10.988, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 11.073, "evento": "ping_existente", "valor": "resposta"}
+{"t": 11.626, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 12.263, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 12.359, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 12.903, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 13.54, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 13.642, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 14.218, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 14.686, "evento": "nms_interface", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 14.853, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 14.939, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 15.49, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 16.127, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 16.23, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 16.764, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 17.399, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 17.514, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 18.039, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 18.64, "evento": "novo_ue", "valor": {"registo": true, "pdu": false}}
+{"t": 18.797, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 19.664, "evento": "nms_interface", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 20.085, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 21.371, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 22.655, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 23.946, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 24.644, "evento": "nms_interface", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 25.247, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 26.53, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 27.824, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 28.961, "evento": "reinicio_manual_ran", "valor": true}
+{"t": 29.044, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "radio_disconnect", "radioIp": "127.0.0.1"}, "message": "[amf] INFO: gNB-N2[127.0.0.1] connection refused!!! (../src/amf/amf-sm.c:878)"}}
+{"t": 29.081, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "radio_connect", "radioIp": "127.0.0.1"}, "message": "[amf] INFO: gNB-N2 accepted[127.0.0.1]:39440 in ng-path module (../src/amf/ngap-sctp.c:113)"}}
+{"t": 29.081, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "radio_connect", "radioIp": "127.0.0.1"}, "message": "[amf] INFO: gNB-N2 accepted[127.0.0.1] in master_sm module (../src/amf/amf-sm.c:818)"}}
+{"t": 29.113, "evento": "ping_existente", "valor": "sem_resposta"}
+{"t": 29.373, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 29.573, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "ue_register", "imsi": "001010000000001"}, "message": "[gmm] INFO: [imsi-001010000000001] Registration complete (../src/amf/gmm-sm.c:3165)"}}
+{"t": 29.631, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 29.734, "evento": "nms_interface", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 29.887, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 30.145, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 30.4, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 30.656, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 30.912, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 31.172, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 31.428, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 31.684, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 31.94, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 32.196, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 32.451, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 32.709, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 32.964, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 33.221, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 33.476, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 33.737, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 33.994, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 34.249, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 34.507, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 34.761, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 34.785, "evento": "nms_interface", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 35.017, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 35.273, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 35.529, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 35.785, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 36.048, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 36.307, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 36.562, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 36.821, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 37.077, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 37.098, "evento": "evento_principal", "valor": {"service": "smf", "event": {"type": "pdu_session_down", "imsi": "001010000000001", "apn": "internet"}, "message": "[smf] INFO: Removed Session: UE IMSI:[imsi-001010000000001] DNN:[internet:1] IPv4:[10.45.0.2] IPv6:[] (../src/smf/context.c:2037)"}}
+{"t": 37.333, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 37.591, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 37.847, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 38.102, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 38.358, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 38.618, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 38.875, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 39.135, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 39.393, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 39.65, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 39.713, "evento": "nms_interface", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 39.906, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 40.165, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 40.423, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 40.682, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 40.938, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 41.195, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 41.451, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 41.707, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 41.963, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 42.222, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 42.478, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 42.734, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 42.99, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 43.246, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 43.502, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 43.761, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 44.022, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 44.282, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 44.537, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 44.795, "evento": "nms_interface", "valor": {"state": "active", "active": true, "pid": 63517}}
+{"t": 44.796, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 45.052, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 45.312, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 45.568, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 45.65, "evento": "evento_principal", "valor": {"service": "smf", "event": {"type": "pdu_session_down", "imsi": "001010000000001", "apn": "internet"}, "message": "[smf] INFO: Removed Session: UE IMSI:[imsi-001010000000001] DNN:[internet:1] IPv4:[10.45.0.3] IPv6:[] (../src/smf/context.c:2037)"}}
+{"t": 45.824, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 46.08, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 46.336, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 46.591, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 46.847, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 47.105, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 47.361, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 47.546, "evento": "ran_resposta_apos_reinicio", "valor": false}
+{"t": 47.546, "evento": "reinicio_manual_core", "valor": ["upf", "smf", "amf"]}
+{"t": 47.56, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "radio_disconnect", "radioIp": "127.0.0.1"}, "message": "[amf] INFO: gNB-N2[127.0.0.1] connection refused!!! (../src/amf/amf-sm.c:878)"}}
+{"t": 47.642, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 47.905, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 48.161, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 48.393, "evento": "evento_principal", "valor": {"service": "smf", "event": {"type": "pdu_session_down", "imsi": "001010000000001", "apn": "internet"}, "message": "[smf] INFO: Removed Session: UE IMSI:[imsi-001010000000001] DNN:[internet:1] IPv4:[10.45.0.4] IPv6:[] (../src/smf/context.c:2037)"}}
+{"t": 48.421, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 48.677, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 48.934, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 49.197, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 49.458, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 49.721, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 49.817, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "radio_connect", "radioIp": "127.0.0.1"}, "message": "[amf] INFO: gNB-N2 accepted[127.0.0.1]:41580 in ng-path module (../src/amf/ngap-sctp.c:113)"}}
+{"t": 49.817, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "radio_connect", "radioIp": "127.0.0.1"}, "message": "[amf] INFO: gNB-N2 accepted[127.0.0.1] in master_sm module (../src/amf/amf-sm.c:818)"}}
+{"t": 49.982, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 50.245, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 50.395, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "ue_register", "imsi": "001010000000001"}, "message": "[gmm] INFO: [imsi-001010000000001] Registration complete (../src/amf/gmm-sm.c:3165)"}}
+{"t": 50.565, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 50.691, "evento": "nms_interface", "valor": {"state": "active", "active": true, "pid": 65552}}
+{"t": 50.857, "evento": "ping_existente", "valor": "resposta"}
+{"t": 50.994, "evento": "ran_resposta_apos_reinicio_core", "valor": true}

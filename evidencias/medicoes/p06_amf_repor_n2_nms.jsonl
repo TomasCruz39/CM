@@ -1,0 +1,115 @@
+{"t": 0.254, "evento": "data", "valor": "2026-12-14T19:25:11.163+00:00"}
+{"t": 0.254, "evento": "alvo_ping", "valor": "8.8.8.8"}
+{"t": 0.257, "evento": "gnbs_antes_da_falha", "valor": 1}
+{"t": 0.301, "evento": "nms_antes_da_falha", "valor": {"state": "active", "active": true, "pid": 108821}}
+{"t": 0.311, "evento": "websocket", "valor": "ligado"}
+{"t": 0.348, "evento": "ping_existente", "valor": "resposta"}
+{"t": 0.638, "evento": "ping_existente", "valor": "resposta"}
+{"t": 0.758, "evento": "nms_interface", "valor": {"state": "active", "active": true, "pid": 108821}}
+{"t": 0.929, "evento": "ping_existente", "valor": "resposta"}
+{"t": 1.223, "evento": "ping_existente", "valor": "resposta"}
+{"t": 1.513, "evento": "ping_existente", "valor": "resposta"}
+{"t": 1.804, "evento": "ping_existente", "valor": "resposta"}
+{"t": 2.098, "evento": "ping_existente", "valor": "resposta"}
+{"t": 2.389, "evento": "ping_existente", "valor": "resposta"}
+{"t": 2.685, "evento": "ping_existente", "valor": "resposta"}
+{"t": 2.977, "evento": "ping_existente", "valor": "resposta"}
+{"t": 3.268, "evento": "ping_existente", "valor": "resposta"}
+{"t": 3.509, "evento": "injecao", "valor": "nms"}
+{"t": 3.544, "evento": "comando", "valor": "Service amf stop successful"}
+{"t": 3.55, "evento": "inicio_novo_ue", "valor": "001010000000011"}
+{"t": 3.569, "evento": "ping_existente", "valor": "resposta"}
+{"t": 3.585, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 3.861, "evento": "ping_existente", "valor": "resposta"}
+{"t": 4.118, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 4.158, "evento": "ping_existente", "valor": "resposta"}
+{"t": 4.449, "evento": "ping_existente", "valor": "resposta"}
+{"t": 4.647, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 4.739, "evento": "ping_existente", "valor": "resposta"}
+{"t": 5.037, "evento": "ping_existente", "valor": "resposta"}
+{"t": 5.198, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 5.334, "evento": "ping_existente", "valor": "resposta"}
+{"t": 5.631, "evento": "ping_existente", "valor": "resposta"}
+{"t": 5.742, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 5.773, "evento": "nms_interface", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 5.922, "evento": "ping_existente", "valor": "resposta"}
+{"t": 6.217, "evento": "ping_existente", "valor": "resposta"}
+{"t": 6.274, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 6.508, "evento": "ping_existente", "valor": "resposta"}
+{"t": 6.803, "evento": "ping_existente", "valor": "resposta"}
+{"t": 6.805, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 7.095, "evento": "ping_existente", "valor": "resposta"}
+{"t": 7.336, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 7.391, "evento": "ping_existente", "valor": "resposta"}
+{"t": 7.681, "evento": "ping_existente", "valor": "resposta"}
+{"t": 7.87, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 7.971, "evento": "ping_existente", "valor": "resposta"}
+{"t": 8.261, "evento": "ping_existente", "valor": "resposta"}
+{"t": 8.4, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 8.552, "evento": "ping_existente", "valor": "resposta"}
+{"t": 8.845, "evento": "ping_existente", "valor": "resposta"}
+{"t": 8.934, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 9.135, "evento": "ping_existente", "valor": "resposta"}
+{"t": 9.427, "evento": "ping_existente", "valor": "resposta"}
+{"t": 9.471, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 9.725, "evento": "ping_existente", "valor": "resposta"}
+{"t": 10.017, "evento": "ping_existente", "valor": "resposta"}
+{"t": 10.025, "evento": "nms_api", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 10.309, "evento": "ping_existente", "valor": "resposta"}
+{"t": 10.526, "evento": "novo_ue_antes_repor_servico", "valor": {"registo": false, "pdu": false}}
+{"t": 10.526, "evento": "inicio_recuperacao_manual", "valor": "amf"}
+{"t": 10.552, "evento": "fim_recuperacao_manual", "valor": "amf"}
+{"t": 10.633, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 10.649, "evento": "ping_existente", "valor": "resposta"}
+{"t": 10.846, "evento": "nms_interface", "valor": {"state": "inactive", "active": false, "pid": null}}
+{"t": 10.939, "evento": "ping_existente", "valor": "resposta"}
+{"t": 11.231, "evento": "ping_existente", "valor": "resposta"}
+{"t": 11.267, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 11.522, "evento": "ping_existente", "valor": "resposta"}
+{"t": 11.814, "evento": "ping_existente", "valor": "resposta"}
+{"t": 11.897, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 12.105, "evento": "ping_existente", "valor": "resposta"}
+{"t": 12.395, "evento": "ping_existente", "valor": "resposta"}
+{"t": 12.528, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 12.69, "evento": "ping_existente", "valor": "resposta"}
+{"t": 12.981, "evento": "ping_existente", "valor": "resposta"}
+{"t": 13.166, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 13.272, "evento": "ping_existente", "valor": "resposta"}
+{"t": 13.562, "evento": "ping_existente", "valor": "resposta"}
+{"t": 13.803, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 13.856, "evento": "ping_existente", "valor": "resposta"}
+{"t": 14.146, "evento": "ping_existente", "valor": "resposta"}
+{"t": 14.439, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 14.441, "evento": "ping_existente", "valor": "resposta"}
+{"t": 14.731, "evento": "ping_existente", "valor": "resposta"}
+{"t": 15.024, "evento": "ping_existente", "valor": "resposta"}
+{"t": 15.088, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 15.317, "evento": "ping_existente", "valor": "resposta"}
+{"t": 15.609, "evento": "ping_existente", "valor": "resposta"}
+{"t": 15.726, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 15.746, "evento": "nms_interface", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 15.898, "evento": "ping_existente", "valor": "resposta"}
+{"t": 16.19, "evento": "ping_existente", "valor": "resposta"}
+{"t": 16.357, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 16.482, "evento": "ping_existente", "valor": "resposta"}
+{"t": 16.775, "evento": "ping_existente", "valor": "resposta"}
+{"t": 16.99, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 17.068, "evento": "ping_existente", "valor": "resposta"}
+{"t": 17.36, "evento": "ping_existente", "valor": "resposta"}
+{"t": 17.625, "evento": "nms_api", "valor": {"state": "active", "active": true, "pid": 109719}}
+{"t": 17.657, "evento": "ping_existente", "valor": "resposta"}
+{"t": 17.948, "evento": "ping_existente", "valor": "resposta"}
+{"t": 18.234, "evento": "novo_ue", "valor": {"registo": false, "pdu": false}}
+{"t": 18.254, "evento": "gnbs_apos_reposicao", "valor": 0}
+{"t": 18.396, "evento": "ping_existente", "valor": "resposta"}
+{"t": 18.418, "evento": "reinicio_manual_ran", "valor": true}
+{"t": 18.48, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "radio_connect", "radioIp": "127.0.0.1"}, "message": "[amf] INFO: gNB-N2 accepted[127.0.0.1]:34386 in ng-path module (../src/amf/ngap-sctp.c:113)"}}
+{"t": 18.48, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "radio_connect", "radioIp": "127.0.0.1"}, "message": "[amf] INFO: gNB-N2 accepted[127.0.0.1] in master_sm module (../src/amf/amf-sm.c:818)"}}
+{"t": 18.654, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 18.909, "evento": "ping_existente", "valor": "sem_namespace"}
+{"t": 18.963, "evento": "evento_principal", "valor": {"service": "amf", "event": {"type": "ue_register", "imsi": "001010000000001"}, "message": "[gmm] INFO: [imsi-001010000000001] Registration complete (../src/amf/gmm-sm.c:3165)"}}
+{"t": 18.965, "evento": "evento_principal", "valor": {"service": "smf", "event": {"type": "pdu_session_down", "imsi": "001010000000001", "apn": "internet"}, "message": "[smf] INFO: Removed Session: UE IMSI:[imsi-001010000000001] DNN:[internet:1] IPv4:[10.45.0.2] IPv6:[] (../src/smf/context.c:2037)"}}
+{"t": 19.2, "evento": "ping_existente", "valor": "resposta"}
+{"t": 19.27, "evento": "ran_resposta_apos_reinicio", "valor": true}
+{"t": 19.275, "evento": "gnbs_apos_reinicio_ran", "valor": 1}
+{"t": 20.695, "evento": "nms_interface", "valor": {"state": "active", "active": true, "pid": 109719}}

@@ -1,0 +1,19 @@
+# Free5GC: igual ao p04-gnb1.yaml mas com o AMF do Free5GC. gNB1 do guião (UE11 e UE12): PLMN 001/01, TAC 1, slices 1/010203 e 2/112233
+mcc: '001'
+mnc: '01'
+nci: '0x000000010'
+idLength: 32
+tac: 1
+linkIp: 127.0.0.1
+ngapIp: 127.0.0.1
+gtpIp: 127.0.0.1
+amfConfigs:
+  - address: 127.0.0.18    # NGAP do AMF do Free5GC (amfcfg.yaml -> ngapIpList)
+    port: 38412
+slices:
+  - sst: 1
+    sd: 0x010203
+  - sst: 2
+    sd: 0x112233
+ignoreStreamIds: true
+cellAccessType: nr

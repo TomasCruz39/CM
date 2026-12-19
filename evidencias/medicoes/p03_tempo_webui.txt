@@ -1,0 +1,19 @@
+Ponto 3: tempo de criar subscritores pela WebUI do Open5GS 2.8.0 (13/12/2026), à mão, 5 de cada vez
+Cronómetro (5 subscritores por volta): 30,46 s; 31,21 s; 29,51 s  -> ~6,1 s por subscritor -> ~10 min para 100
+Hora de gravação de cada subscritor (timestamp do ObjectId no MongoDB, UTC), K/OPc/slice/AMBR guardados:
+  001010000000300 02:11:40 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000302 02:12:01 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000303 02:12:12 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000304 02:12:24 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000305 02:12:33 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000306 02:13:03 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000307 02:13:10 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000308 02:13:18 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000309 02:13:27 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000310 02:13:41 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000311 02:14:18 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000312 02:14:26 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000313 02:14:33 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000314 02:14:40 opc=sim slice 1/010203 AMBR 1 Gbps
+  001010000000315 02:14:46 opc=sim slice 1/010203 AMBR 1 Gbps
+(o 300 foi o de treino; o 301 não ficou gravado; voltas: 302-305, 306-310, 311-315)

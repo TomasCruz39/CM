@@ -1,0 +1,9 @@
+14/12/2026 · Captura do aprovisionamento e da consulta de subscritores
+Filtro de captura: tcp port 27017. Os pacotes da evidência contêm até 54 bytes de cabeçalho.
+2026-12-14 19:24:22  método=mongosh  N=100  001010000000101..001010000000200  tempo=1.087 s
+GET http://127.0.0.1:8888/api/subscribers?limit=1: 1 linha(s), 104 subscritores no total
+PID 76008 confirmado com docker inspect como processo do open5gs-nms-backend.
+ss -Hntp dst 127.0.0.1:27017, excerto:
+ESTAB         0         0            127.0.0.1:44148         127.0.0.1:27017     users:(("node",pid=76008,fd=36))
+ESTAB         0         0            127.0.0.1:55772         127.0.0.1:27017     users:(("node",pid=76008,fd=25))
+Segmentos com dados para o MongoDB na captura original: 7 com porta de origem 44148 e 2 com porta de origem 55772.

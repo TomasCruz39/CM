@@ -1,0 +1,11 @@
+# viewer, 17/12/2026 03:23:57, open5gs-nms em http://127.0.0.1:8888
+Sessão iniciada com o perfil: viewer
+ler a configuração do AMF: HTTP 200 PERMITIDO
+ver a lista de utilizadores do NMS: HTTP 200 PERMITIDO
+ver a ficha de um subscritor: HTTP 200 PERMITIDO
+   a ficha inclui K: SIM, legível
+   a ficha inclui OPC: SIM, legível
+exportar todos os subscritores: HTTP 403 recusado
+validar a configuração: HTTP 403 recusado
+criar um utilizador (pedido vazio): HTTP 403 recusado
+apagar um subscritor que não existe: HTTP 403 recusado

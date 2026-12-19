@@ -1,0 +1,54 @@
+# Ponto 10: registo no Free5GC (sem UPF)   2026-12-15 21:04:41
+# Free5GC v4.3.0, UERANSIM v3.4.0-9-g02672fc8, 12 CPUs
+
+################ Free5GC, 10 UEs
+registo concluído:     n=10  média 0.21  mediana 0.19  p90 0.20  mín 0.19  máx 0.30
+registados:            10/10
+SQN resync:            10   cell selection failure: 0
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          11.4     35.2
+   ausf          3.8     33.2
+   mongod       15.3    108.5
+   nrf          54.3     31.3
+   nr-gnb        1.9     10.6
+   nr-ue         1.9      8.9
+   nssf          0.0     23.2
+   pcf           2.9     29.3
+   smf           3.8     29.2
+   udm          12.4     29.0
+   udr          10.5     29.7
+
+################ Free5GC, 50 UEs
+registo concluído:     n=50  média 0.95  mediana 0.38  p90 2.59  mín 0.18  máx 6.13
+registados:            50/50
+SQN resync:            40   cell selection failure: 12
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          42.5     52.1
+   ausf         14.2     39.8
+   mongod       39.7    108.8
+   nrf          89.8     31.0
+   nr-gnb        6.6     10.7
+   nr-ue         6.6     14.9
+   nssf          5.7     24.6
+   pcf           8.5     30.9
+   smf          12.3     32.2
+   udm          40.6     31.4
+   udr          43.5     31.0
+
+################ Free5GC, 100 UEs
+registo concluído:     n=100  média 1.00  mediana 0.59  p90 2.65  mín 0.40  máx 2.81
+registados:            100/100
+SQN resync:            50   cell selection failure: 21
+CPU máxima (% de um core) e RAM máxima (MB) durante o patamar:
+   amf          50.7     78.8
+   ausf         28.2     41.7
+   mongod       52.6    109.8
+   nrf          85.5     33.9
+   nr-gnb       22.5     10.7
+   nr-ue        10.3     22.0
+   nssf          8.0     24.8
+   pcf           8.9     32.2
+   smf          22.1     33.7
+   udm          62.0     33.3
+   udr          66.7     32.3
+

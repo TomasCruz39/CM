@@ -1,0 +1,19 @@
+# gNB2 do guião (UE21): outro nci e outro IP (127.0.0.30 não é usado por nenhuma função)
+mcc: '001'
+mnc: '01'
+nci: '0x000000020'
+idLength: 32
+tac: 1
+linkIp: 127.0.0.30
+ngapIp: 127.0.0.30
+gtpIp: 127.0.0.30
+amfConfigs:
+  - address: 127.0.0.5     # NGAP do AMF (amf.yaml -> ngap.server)
+    port: 38412
+slices:
+  - sst: 1
+    sd: 0x010203
+  - sst: 2
+    sd: 0x112233
+ignoreStreamIds: true
+cellAccessType: nr

@@ -1,0 +1,26 @@
+# Teste 2.5b: AMF com NGAP em 10.99.99.99 (IP inexistente), 2026-12-12 02:49:31
+
+## amf.yaml depois do Apply
+15:  ngap:
+16-    server:
+17-      - address: 10.99.99.99
+18-  metrics:
+
+## systemd
+ActiveState=activating
+SubState=auto-restart
+NRestarts=47
+ExecMainStatus=255
+
+## log do AMF
+12/12 02:49:31.351: [sbi] INFO: NF Service [namf-comm] (../lib/sbi/context.c:2012)
+12/12 02:49:31.351: [sbi] INFO: nghttp2_server() [http://127.0.0.5]:7777 (../lib/sbi/nghttp2-server.c:454)
+12/12 02:49:31.351: [sock] ERROR: sctp_bindx() failed to bind multiple addresses (99:Cannot assign requested address) (../lib/sctp/ogs-lksctp.c:242)
+12/12 02:49:31.351: [sock] ERROR: sctp_server() [10.99.99.99]:38412 failed (99:Cannot assign requested address) (../lib/sctp/ogs-lksctp.c:271)
+12/12 02:49:31.351: [sctp] ERROR: Failed to initialize AMF (../src/amf/app.c:30)
+12/12 02:49:31.351: [app] FATAL: Open5GS initialization failed. Aborted (../src/main.c:224)
+
+## NMS (backend)
+{"level":30,"time":1797042708010,"pid":31110,"hostname":"lumen","success":true,"rollback":false,"msg":"Apply complete"}
+{"level":40,"time":1797043673954,"pid":31110,"hostname":"lumen","service":"amf","unitName":"open5gs-amfd","lastError":"unknown","note":"Service restart command succeeded but status check failed - this is usually a nsenter timing issue, service is likely running","msg":"Service status check failed after 5 attempts, but continuing"}
+{"level":30,"time":1797043678992,"pid":31110,"hostname":"lumen","success":true,"rollback":false,"msg":"Apply complete"}

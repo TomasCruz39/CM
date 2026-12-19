@@ -1,0 +1,10 @@
+UE12 no slice 2 sem o extra (17/12/2026): demoB.sh com UE12=ue12-sl2, upf_por_slice.sh desligado
+Fonte: /pdu-info do SMF original (curl http://127.0.0.4:9090/pdu-info). A página RAN do NMS não mostra o slice; este ficheiro mostra.
+
+imsi-001010000000012  IP 10.45.0.2  slice 2/112233  DNN internet  UPF [127.0.0.7]:2152
+imsi-001010000000011  IP 10.45.0.3  slice 1/010203  DNN internet  UPF [127.0.0.7]:2152
+imsi-001010000000021  IP 10.45.0.4  slice 1/010203  DNN internet  UPF [127.0.0.7]:2152
+
+O UE12 no slice 2 fica na mesma pool (10.45.0.0/16) e na mesma UPF (127.0.0.7) que os UEs do slice 1:
+no Open5GS a pool é por DNN, não por slice. Mudança de IP slice 1 -> slice 2 numa corrida sem o extra: p04_testes_20261212_185639.txt (10.45.0.7 -> 10.45.0.9).
+Screenshot da página RAN neste estado: ../screenshots/p04_ue12_slice2.png

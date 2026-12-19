@@ -1,0 +1,47 @@
+{
+  security: {
+    k: '58FA8DB611707C5C1B061952DF04216B',
+    opc: 'FB08088AD8244F57E2471D6A8EDA89AA',
+    amf: '8000'
+  },
+  ambr: {
+    uplink: {
+      value: 1,
+      unit: 3
+    },
+    downlink: {
+      value: 1,
+      unit: 3
+    }
+  },
+  slice: [
+    {
+      sst: 1,
+      default_indicator: true,
+      session: [
+        {
+          name: 'internet',
+          type: 3,
+          ambr: {
+            uplink: {
+              value: 1,
+              unit: 3
+            },
+            downlink: {
+              value: 1,
+              unit: 3
+            }
+          },
+          qos: {
+            index: 9,
+            arp: {
+              priority_level: 8,
+              pre_emption_capability: 1,
+              pre_emption_vulnerability: 1
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

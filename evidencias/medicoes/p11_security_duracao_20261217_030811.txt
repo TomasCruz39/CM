@@ -1,0 +1,12 @@
+# duracao, 17/12/2026 03:08:11, open5gs-nms em http://127.0.0.1:8888
+03:08:11 127.0.0.21 bloqueado depois de 10 falhas
+03:08:16 127.0.0.22 bloqueado depois de 10 falhas
+03:08:21 127.0.0.23 bloqueado depois de 10 falhas
+03:08:26 127.0.0.24 bloqueado depois de 10 falhas
+03:08:31 127.0.0.25 bloqueado depois de 10 falhas
+03:23:13 127.0.0.21 desbloqueado: 901.8 s depois da 1.ª falha
+03:23:17 127.0.0.22 desbloqueado: 900.8 s depois da 1.ª falha
+03:23:23 127.0.0.23 desbloqueado: 901.8 s depois da 1.ª falha
+03:23:27 127.0.0.24 desbloqueado: 900.8 s depois da 1.ª falha
+03:23:33 127.0.0.25 desbloqueado: 901.8 s depois da 1.ª falha
+n = 5   média = 901.4 s   desvio = 0.5 s   IC 95 % = ± 0.7 s   (resolução: 2 s)

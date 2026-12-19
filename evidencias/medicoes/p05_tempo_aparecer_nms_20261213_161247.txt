@@ -1,0 +1,8 @@
+# Ponto 5: tempo até um UE novo aparecer no NMS   2026-12-13 16:12:50
+# Tempos em segundos, a contar do arranque do nr-ue. A página RAN acrescenta 0 a 30 s ao 'nms' (pede a API de 30 em 30 s).
+rep  imsi                reg    pdu    amf    nms  nms-pdu
+1    001010000000101    0.03   0.25   0.32   0.40     0.15
+2    001010000000102    0.03   0.23   0.32   0.39     0.15
+3    001010000000103    0.03   0.24   0.32   0.40     0.16
+4    001010000000104    0.03   0.24   0.32   0.41     0.17
+5    001010000000105    0.03   0.24   0.33   0.39     0.15
