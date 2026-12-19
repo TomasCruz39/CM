@@ -40,7 +40,7 @@ sudo usermod -aG docker,wireshark $USER
 
 ## 2. Repositório do projeto
 ```bash
-git clone https://github.com/TomasCruz39/Projeto-CM.git ~/Projeto-CM
+git clone https://github.com/TomasCruz39/CM.git ~/Projeto-CM
 ```
 Todos os comandos `./scripts/...` correm dentro de `~/Projeto-CM`.
 
@@ -135,6 +135,43 @@ sudo ./scripts/verificar.sh                # tem de acabar em "Tudo bem"
 ./scripts/ue.sh ping -c 5 8.8.8.8
 ```
 Se deu "Tudo bem", então estás pronto para o teu ponto. Vai para o [README](README.md) para continuar.
+
+## 11. Outros programas (só para as comparações dos pontos 3, 4 e 10)
+Ficam fora do repositório, em `~/dl`. Os dois cores nunca correm ao mesmo tempo: o `scripts/free5gc.sh ligar` para o Open5GS e o `desligar` volta a ligá-lo.
+
+| Programa | Versão | Para que serve |
+|---|---|---|
+| Free5GC | v4.3.0 | O segundo core, para comparar com o Open5GS (pontos 4 e 10) |
+| gtp5g | v0.10.2 | Módulo do kernel da UPF do Free5GC (a v4.3.0 recusa o v0.10.3) |
+| Go | 1.27.5 | Compilar o Free5GC |
+| WebUI do Open5GS | v2.8.0 (`webui/` do código-fonte) | A interface oficial, para comparar com o NMS (pontos 3 e 10) |
+| Node.js | 20 | Compilar e correr a WebUI |
+| Python: `scipy`, `matplotlib` | as do Ubuntu | `scripts/estatistica.py` (IC, teste de Welch e gráficos) |
+
+```bash
+mkdir -p ~/dl && cd ~/dl
+# Go e Free5GC (com a webconsole, que só serve para criar subscritores pela API)
+curl -L https://go.dev/dl/go1.27.5.linux-amd64.tar.gz | tar xz
+export PATH=$HOME/dl/go/bin:$PATH
+git clone --recursive -b v4.3.0 -j 4 https://github.com/free5gc/free5gc.git
+cd free5gc && make nrf amf smf udr pcf udm nssf ausf upf webconsole && cd ..
+# gtp5g
+git clone -b v0.10.2 https://github.com/free5gc/gtp5g.git
+cd gtp5g && make && sudo make install && cd ..
+# Node 20 e WebUI do Open5GS (o scripts/p10_interfaces.sh procura-os em ~/dl/node e ~/dl/open5gs)
+curl -L https://nodejs.org/dist/v20.18.1/node-v20.18.1-linux-x64.tar.xz | tar xJ && mv node-v20.18.1-linux-x64 node
+export PATH=$HOME/dl/node/bin:$PATH
+curl -L https://github.com/open5gs/open5gs/archive/refs/tags/v2.8.0.tar.gz | tar xz && mv open5gs-2.8.0 open5gs
+cd open5gs/webui && npm clean-install && npm run build && cd ~/dl
+mongosh open5gs/docs/assets/webui/mongo-init.js   # cria a conta admin, se ainda não houver contas
+# open5gs-dbctl (o scripts/subscritores_massa.sh procura-o em ~/open5gs-dbctl)
+cp open5gs/misc/db/open5gs-dbctl ~/open5gs-dbctl
+# Bibliotecas do estatistica.py
+sudo apt install -y python3-scipy python3-matplotlib
+# Arrancar a WebUI quando for precisa (fica a correr; Ctrl+C para parar)
+(cd open5gs/webui && NODE_ENV=production HOSTNAME=0.0.0.0 PORT=9999 node server/index.js)   # http://<VM>:9999
+```
+Configuração do Free5GC: `configs/free5gc/` (explicada no [guião 4.5](docs/guiao_ponto3_4.md#45-free5gc-na-mesma-vm-para-a-coluna-do-free5gc)).
 
 ---
 

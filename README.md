@@ -23,6 +23,8 @@ O UERANSIM simula a rede rádio (gNB) e os telemóveis (UEs). No final, vamos co
 | [`docs/guiao_ponto10.md`](docs/guiao_ponto10.md) | Ponto 10: NMS, WebUI e WebConsole lado a lado; Open5GS e Free5GC (SCP, AMBR, registo) |
 | [`docs/fcaps_performance.md`](docs/fcaps_performance.md) | FCAPS, área Performance |
 | [`docs/fcaps_security.md`](docs/fcaps_security.md) | FCAPS, área Security: login, limite de tentativas, perfis e container |
+| [`docs/fcaps_accounting.md`](docs/fcaps_accounting.md) | FCAPS, área Accounting: cobrança e tráfego por subscritor, medidos |
+| [`docs/demonstrador_permanente.md`](docs/demonstrador_permanente.md) | Como montaríamos um demonstrador permanente do NMS (pergunta 4 das orientações) |
 | [`scripts/`](scripts/) | Instalação, verificação, capturas e medições (explicados no [setup](README_SETUP.md#no-dia-a-dia)) |
 | [`configs/`](configs/) | YAML do core (`original` e `ponto2`) e ficheiros do gNB e do UE |
 | [`evidencias/`](evidencias/) | Screenshots, capturas e medições para a apresentação |

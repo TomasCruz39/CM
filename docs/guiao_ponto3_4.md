@@ -86,7 +86,7 @@ Ao contrário dos grupos, estas ferramentas escrevem na ficha do subscritor e mu
 a base de dados aceita IMSIs repetidos.
 ```bash
 ./scripts/subscritores_massa.sh apagar                 # limpa a série
-DBCTL=~/dl/open5gs-dbctl ./scripts/subscritores_massa.sh dbctl
+./scripts/subscritores_massa.sh dbctl              # o open5gs-dbctl em ~/open5gs-dbctl (README_SETUP, passo 11)
 ./scripts/subscritores_massa.sh mongosh
 ./scripts/subscritores_massa.sh contar                 # confirma que ficaram 100 (usar também depois do NMS e da WebUI)
 ```
