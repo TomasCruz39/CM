@@ -4,6 +4,16 @@ O NMS em contexto: as três ferramentas de gestão e os dois cores, com os mesmo
 Cada célula diz **como foi verificada**: medido, visto no código ou usado. Onde vem de um colega, diz-se de quem é a secção.
 Ambiente: o do [guião do ponto 5](guiao_ponto5.md) (12 CPUs, 14 GB, Ubuntu 26.04, kernel 7.0).
 
+> **Que UPF em cada teste.** Há duas UPF diferentes neste trabalho, uma de cada core, e não se misturam:
+>
+> | Teste | Core | UPF usada |
+> |---|---|---|
+> | Ponto 7 (registo, iperf3 TCP/UDP, ping sob carga) | Open5GS | **UPF do Open5GS** (`open5gs-upfd`, espaço de utilizador), instalada neste PC |
+> | Ponto 10, tempos de registo do Free5GC (10.3) | Free5GC | **Nenhuma.** A UPF do Free5GC precisa do módulo de kernel `gtp5g`, que **não foi instalado neste PC** (kernel 7.0; um módulo de kernel com erros pode bloquear a máquina). Só se mede o registo |
+> | AMBR e débitos do Free5GC (colega B, [4.4 e 4.5](guiao_ponto3_4.md)) | Free5GC | **UPF do Free5GC** com `gtp5g` v0.10.2, numa VM |
+>
+> Quando este guião diz "sem UPF", quer dizer **sem a UPF do Free5GC**. A UPF do Open5GS está sempre instalada e é a que carrega todo o tráfego do ponto 7.
+
 ---
 
 ## 10.1 Instalação (15/12/2026, no PC do Laredo)
@@ -60,10 +70,10 @@ Sem SCP, o trabalho de encaminhamento passa para o NRF (descoberta) e para as pr
 
 ### AMBR
 Medido pelo colega B, nos dois cores, com o mesmo UERANSIM ([guião 3-4, 4.4 e 4.5](guiao_ponto3_4.md)):
-**nenhuma das duas UPF aplica o Session-AMBR.** No downlink as duas mandam ao gNB o dobro do AMBR; quem corta é o gNB do UERANSIM, nos dois casos.
+**nenhuma das duas UPF aplica o Session-AMBR** (nem a do Open5GS, nem a do Free5GC com `gtp5g`, esta na VM do colega B). No downlink as duas mandam ao gNB o dobro do AMBR; quem corta é o gNB do UERANSIM, nos dois casos.
 
 ### Tempos de registo
-Mesmo método do [ponto 7](guiao_ponto7.md): `nr-ue -n N`, todos os UEs ao mesmo tempo, IMSIs 101 em diante, mesmo PC, mesmo UERANSIM. O Free5GC correu **sem UPF** (o módulo `gtp5g` não foi instalado neste kernel): mede-se só o registo (até `Initial Registration is successful`).
+Mesmo método do [ponto 7](guiao_ponto7.md): `nr-ue -n N`, todos os UEs ao mesmo tempo, IMSIs 101 em diante, mesmo PC, mesmo UERANSIM. O Free5GC correu **sem a sua UPF** (o módulo `gtp5g`, de que ela precisa, não foi instalado neste PC; a UPF do Open5GS também estava parada, porque os dois cores não correm ao mesmo tempo): mede-se só o registo (até `Initial Registration is successful`).
 
 [scripts/p10_free5gc_registo.sh](../scripts/p10_free5gc_registo.sh): pára o Open5GS, arranca o Free5GC, cria os 100 subscritores pela API da WebConsole, mede os três patamares e volta a arrancar o Open5GS. Resultados: [evidencias/medicoes/p10_free5gc_20261215_210411/](../evidencias/medicoes/p10_free5gc_20261215_210411/) ([resumo.txt](../evidencias/medicoes/p10_free5gc_20261215_210411/resumo.txt)). Open5GS: [ponto 7](guiao_ponto7.md).
 
@@ -102,7 +112,7 @@ Free5GC: [evidencias/medicoes/p10_free5gc_20261216_174503/](../evidencias/medico
 - **Os dois registam os 100 UEs** em todas as corridas, e as caudas de ~2,6 s são do UERANSIM nos dois (*cell selection failure*).
 - **Tempo de registo: só com 10 UEs há diferença significativa** (Open5GS mais rápido). Com 50 e 100 UEs os intervalos sobrepõem-se: os dados não permitem dizer que um core regista mais depressa do que o outro.
 - **CPU: o Free5GC gasta cerca do dobro**, com intervalos que não se sobrepõem em nenhuma função. O ponto quente é o NRF, que passa de um core inteiro (as funções do Free5GC são em Go e podem usar vários threads): sem SCP, cada função pergunta ao NRF onde está a outra. No Open5GS o trabalho concentra-se no SCP e o NRF fica a ~0 %.
-- **Ressalva:** o Free5GC correu **sem UPF**, por isso as sessões PDU falham logo e o core tem menos trabalho do que o Open5GS, onde os primeiros UEs já pedem sessões (SMF, PCF, UPF) enquanto os últimos se registam. Com 100 UEs isto desfavorece o Open5GS no tempo e na CPU. Mesmo assim o Free5GC gastou mais CPU; quanto da diferença vem da falta de UPF não foi medido (para isso seria preciso o Free5GC com UPF, ou seja, o módulo `gtp5g`).
+- **Ressalva:** o Free5GC correu **sem a sua UPF**, por isso as sessões PDU falham logo e o core tem menos trabalho do que o Open5GS, onde os primeiros UEs já pedem sessões (SMF, PCF e a UPF do Open5GS) enquanto os últimos se registam. Com 100 UEs isto desfavorece o Open5GS no tempo e na CPU. Mesmo assim o Free5GC gastou mais CPU; quanto da diferença vem da falta de UPF não foi medido (para isso seria preciso o Free5GC com UPF, ou seja, o módulo `gtp5g`).
 - **A primeira corrida enganava.** Com uma só corrida de cada (15/12) tinha-se concluído que o Open5GS era um pouco mais rápido com 50 e 100 UEs (0,32 vs 0,38 s e 0,52 vs 0,59 s). Nessa corrida os dois cores tinham muitas ressincronizações do SQN (40 UEs com 50 e 50 com 100); com 10 corridas a diferença desaparece. Os dados dessa primeira corrida continuam em [p10_free5gc_20261215_210411](../evidencias/medicoes/p10_free5gc_20261215_210411/).
 
 ---

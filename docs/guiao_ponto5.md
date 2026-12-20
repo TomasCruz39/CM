@@ -225,6 +225,18 @@ Com 20 Mbit/s a passar na `ogstun`, o Grafana mostra "No data" nos dois painéis
 Mas mostra o UE e a sessão (*UPF Active Sessions 1*): vê a sessão, não vê o que passa nela.
 Screenshots: [Grafana UPF](../evidencias/screenshots/p05_08_grafana_upf_antes.png), [Grafana topo](../evidencias/screenshots/p05_08_grafana_topo_antes.png), [Traffic History](../evidencias/screenshots/p05_07_traffic_antes.png).
 Números: [p05_trafego_antes.txt](../evidencias/medicoes/p05_trafego_antes.txt) (a `ogstun` contou 58,5 MB, a UPF 0 pacotes, e o NMS não tem séries).
+Gerado a 13/12 às 15:52:09, logo a seguir a um iperf3 de 22 s a 20 Mbit/s e **antes** de mudar o `upf.yaml`, com este comando (lê os contadores do kernel da `ogstun` e pergunta ao Prometheus do NMS pelas métricas de tráfego da UPF e do NMS):
+```bash
+{ echo "# Antes de acrescentar dev: ogstun ao upf.yaml ($(date '+%F %T'))"
+  echo "# Logo depois de iperf3 UE->10.45.0.1, 22 s a 20 Mbit/s (53.8 MB)"
+  echo "ogstun rx_bytes: $(cat /sys/class/net/ogstun/statistics/rx_bytes)"
+  echo "ogstun tx_bytes: $(cat /sys/class/net/ogstun/statistics/tx_bytes)"
+  for q in fivegs_ep_n3_gtp_indatapktn3upf fivegs_ep_n3_gtp_outdatapktn3upf open5gs_gtp_rx_bytes_total open5gs_subscriber_up_bytes_total; do
+    printf '%s (Prometheus): ' $q
+    curl -s "localhost:9099/api/v1/query?query=$q" | python3 -c 'import sys,json;r=json.load(sys.stdin)["data"]["result"];print([x["value"][1] for x in r] if r else "sem séries")'
+  done
+} > evidencias/medicoes/p05_trafego_antes.txt
+```
 
 ### A alteração
 [configs/open5gs/ponto5/upf.yaml](../configs/open5gs/ponto5/upf.yaml): o original com 2 linhas na sessão IPv4.
@@ -329,6 +341,18 @@ Depois do teste ficaram 10 sessões fantasma no SMF (IMSIs 101 a 110), porque ca
 
 ### Os 10 fantasmas no core e no NMS
 Estado guardado antes de limpar: [p05_fantasmas_antes_limpar.txt](../evidencias/medicoes/p05_fantasmas_antes_limpar.txt).
+Gerado a 13/12 às 16:16:24, depois do `medir_aparecer_nms.sh` e **antes** do reinício do core, com este comando (lê 5 métricas do AMF, do SMF e da UPF e a lista de UEs da API do AMF):
+```bash
+{ echo "# Sessões fantasma depois de medir_aparecer_nms.sh (15 UEs parados com kill)   $(date '+%F %T')"
+  echo "# Só o UE 001 está realmente ligado"
+  for x in 5:ran_ue 5:amf_session 4:ues_active 4:pfcp_sessions_active 7:fivegs_upffunction_upf_sessionnbr; do
+    printf '%-36s ' "${x#*:}"
+    curl -s 127.0.0.${x%%:*}:9090/metrics | grep -E "^${x#*:}[ {]" | awk '{print $NF}'
+  done
+  echo; echo "# AMF ue-info: supi e cm_state"
+  curl -s 127.0.0.5:9090/ue-info | python3 -c 'import sys,json;[print(u["supi"],u["cm_state"],u["mm_state"]) for u in json.load(sys.stdin)["items"]]'
+} > evidencias/medicoes/p05_fantasmas_antes_limpar.txt
+```
 
 | | Valor | Real |
 |---|---|---|

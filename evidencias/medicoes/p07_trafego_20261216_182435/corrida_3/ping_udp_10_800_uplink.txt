@@ -1,0 +1,47 @@
+PING 10.45.0.1 (10.45.0.1) 56(84) bytes of data.
+64 bytes from 10.45.0.1: icmp_seq=1 ttl=64 time=0.516 ms
+64 bytes from 10.45.0.1: icmp_seq=2 ttl=64 time=0.686 ms
+64 bytes from 10.45.0.1: icmp_seq=3 ttl=64 time=2.46 ms
+64 bytes from 10.45.0.1: icmp_seq=4 ttl=64 time=0.868 ms
+64 bytes from 10.45.0.1: icmp_seq=5 ttl=64 time=2.41 ms
+64 bytes from 10.45.0.1: icmp_seq=6 ttl=64 time=6.53 ms
+64 bytes from 10.45.0.1: icmp_seq=7 ttl=64 time=37.7 ms
+64 bytes from 10.45.0.1: icmp_seq=8 ttl=64 time=165 ms
+64 bytes from 10.45.0.1: icmp_seq=9 ttl=64 time=307 ms
+64 bytes from 10.45.0.1: icmp_seq=10 ttl=64 time=666 ms
+64 bytes from 10.45.0.1: icmp_seq=11 ttl=64 time=1120 ms
+64 bytes from 10.45.0.1: icmp_seq=12 ttl=64 time=1624 ms
+64 bytes from 10.45.0.1: icmp_seq=13 ttl=64 time=2203 ms
+64 bytes from 10.45.0.1: icmp_seq=14 ttl=64 time=2609 ms
+64 bytes from 10.45.0.1: icmp_seq=15 ttl=64 time=3060 ms
+64 bytes from 10.45.0.1: icmp_seq=16 ttl=64 time=3400 ms
+64 bytes from 10.45.0.1: icmp_seq=17 ttl=64 time=3809 ms
+64 bytes from 10.45.0.1: icmp_seq=18 ttl=64 time=4070 ms
+64 bytes from 10.45.0.1: icmp_seq=19 ttl=64 time=4485 ms
+64 bytes from 10.45.0.1: icmp_seq=20 ttl=64 time=4812 ms
+64 bytes from 10.45.0.1: icmp_seq=21 ttl=64 time=5004 ms
+64 bytes from 10.45.0.1: icmp_seq=22 ttl=64 time=5115 ms
+64 bytes from 10.45.0.1: icmp_seq=23 ttl=64 time=5413 ms
+64 bytes from 10.45.0.1: icmp_seq=24 ttl=64 time=5752 ms
+64 bytes from 10.45.0.1: icmp_seq=25 ttl=64 time=5997 ms
+64 bytes from 10.45.0.1: icmp_seq=26 ttl=64 time=6378 ms
+64 bytes from 10.45.0.1: icmp_seq=27 ttl=64 time=6701 ms
+64 bytes from 10.45.0.1: icmp_seq=28 ttl=64 time=6856 ms
+64 bytes from 10.45.0.1: icmp_seq=29 ttl=64 time=6932 ms
+64 bytes from 10.45.0.1: icmp_seq=30 ttl=64 time=7028 ms
+64 bytes from 10.45.0.1: icmp_seq=31 ttl=64 time=7032 ms
+64 bytes from 10.45.0.1: icmp_seq=32 ttl=64 time=7018 ms
+64 bytes from 10.45.0.1: icmp_seq=33 ttl=64 time=7052 ms
+64 bytes from 10.45.0.1: icmp_seq=34 ttl=64 time=7074 ms
+64 bytes from 10.45.0.1: icmp_seq=35 ttl=64 time=7041 ms
+64 bytes from 10.45.0.1: icmp_seq=36 ttl=64 time=6984 ms
+64 bytes from 10.45.0.1: icmp_seq=37 ttl=64 time=6928 ms
+64 bytes from 10.45.0.1: icmp_seq=38 ttl=64 time=6879 ms
+64 bytes from 10.45.0.1: icmp_seq=39 ttl=64 time=6830 ms
+64 bytes from 10.45.0.1: icmp_seq=40 ttl=64 time=6787 ms
+64 bytes from 10.45.0.1: icmp_seq=41 ttl=64 time=6738 ms
+64 bytes from 10.45.0.1: icmp_seq=42 ttl=64 time=6696 ms
+
+--- 10.45.0.1 ping statistics ---
+107 packets transmitted, 42 received, 60.7477% packet loss, time 10997ms
+rtt min/avg/max/mdev = 0.516/4205.169/7073.805/2774.789 ms, pipe 69

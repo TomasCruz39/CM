@@ -3,6 +3,7 @@
 Como o core e o NMS se comportam com 10, 50 e 100 UEs (a parte "Performance").
 Mesmo ambiente do [guião do ponto 5](guiao_ponto5.md) (PC do Laredo: 12 CPUs, 14 GB de RAM, kernel 7.0, Open5GS 2.8.0, UERANSIM v3.4.0-9, open5gs-nms 2d4dbeb).
 **Tudo corre na mesma máquina**: o core, o NMS (7 containers), o MongoDB, o UERANSIM (gNB e UEs) e o ambiente gráfico. Os números são de um PC, não de um servidor dedicado.
+**Que UPF:** todo o tráfego deste ponto passa pela **UPF do Open5GS** (`open5gs-upfd`, em espaço de utilizador). A UPF do Free5GC (que precisa do módulo de kernel `gtp5g`) não foi instalada neste PC; ver o quadro no início do [guião do ponto 10](guiao_ponto10.md).
 
 ---
 
@@ -122,6 +123,40 @@ De 5 para 10 corridas o intervalo estreita ~42 % (t/√n passa de 1,24 para 0,72
 - **A API da página RAN não abranda** com 100 UEs (~75 ms, sem diferença significativa entre 10, 50 e 100).
 - **A RAM do GenieACS depende de há quanto tempo está a correr:** ~660 MB a 16/12 (depois de o PC ter sido reiniciado) contra 1673 MB a 15/12. O NMS inteiro (7 containers) ocupou **~1,0 GB** a 16/12 contra **~2,1 GB** a 15/12 (soma do `docker stats`). Nos dois casos é mais do que o Open5GS (~350 MB nas 12 funções).
 
+### Os UEs mais lentos (~2,6 s): simulador ou core?
+Em todos os patamares há UEs que só ficam registados aos ~2,6 s, quando a mediana é de 0,05 a 0,5 s. A dúvida é se esse tempo é gasto no core ou no simulador. O `ue.log` do UERANSIM (nível debug) diz, para cada UE, quando falhou a procurar a célula, quando enviou o pedido de registo ao core e quando recebeu a aceitação. Um UE lento da corrida 1, com 100 UEs:
+
+```
+16:28:02.836  [rrc] Suitable cell selection failed in [1] cells. ... [1] no SI ...
+16:28:02.836  [rrc] Cell selection failure, no suitable or acceptable cell found
+16:28:05.336  [rrc] Selected cell plmn[001/01] tac[1] category[SUITABLE]
+16:28:05.336  [nas] Sending Initial Registration          ← primeira mensagem para o core
+16:28:05.342  [nas] Authentication Request received
+16:28:05.361  [nas] Registration accept received          ← 25 ms depois do pedido
+```
+
+"no SI": o UE arrancou antes de receber a *System Information* do gNB (a mensagem em que a célula se anuncia), por isso não a pôde escolher. Espera e tenta de novo. **Durante os 2,5 s o UE não contacta o core.**
+
+[scripts/p07_ues_lentos.py](../scripts/p07_ues_lentos.py) faz esta separação para todos os UEs das 10 corridas (lento = mais de 1,5 s desde a primeira linha do UE no log até ao *Registration accept*):
+
+```bash
+python3 scripts/p07_ues_lentos.py evidencias/medicoes/p07_20261216_162629
+```
+
+| UEs por corrida | UEs com falha (10 corridas) | Espera no simulador (mediana, mín.–máx.) | Tempo no core dos UEs com falha (mediana) | UEs sem falha | Tempo no core dos UEs sem falha (mediana) | Lentos com falha | Lentos sem falha |
+|---|---|---|---|---|---|---|---|
+| 10 | 4 | 2,499 s (2,498–2,500) | 19 ms | 96 | 43 ms | 4 | **0** |
+| 50 | 81 | 2,500 s (2,494–2,501) | 43 ms | 419 | 185 ms | 81 | **0** |
+| 100 | 196 | 2,500 s (2,489–2,506) | 98 ms | 804 | 431 ms | 196 | **0** |
+
+"Tempo no core" = de *Sending Initial Registration* a *Registration accept received*, visto do UE.
+
+- **Todos os UEs lentos falharam a seleção de célula, e nenhum UE sem falha foi lento** (1500 UEs ao todo).
+- **A espera é sempre de 2,5 s** (entre 2,489 e 2,506 s), qualquer que seja a carga: é um temporizador do UERANSIM antes de voltar a procurar a célula, não uma fila no core. Uma fila cresceria com o número de UEs.
+- **Os UEs lentos até passam menos tempo no core** (98 contra 431 ms com 100 UEs): quando enviam o pedido, os outros já se registaram e a fila esvaziou.
+- Conclusão: os ~2,6 s são **2,5 s de espera no simulador + o registo normal**. O tempo que é do core é a mediana da tabela (0,05 a 0,5 s).
+- **Limitação:** os `ue.log` não estão no repositório (o `.gitignore` exclui `*.log`), por isso o script só corre no PC onde as medições foram feitas. O exemplo de log acima e a tabela ficam aqui como registo.
+
 ---
 
 ## 7.2 Parte B: débito com vários UEs ao mesmo tempo
@@ -163,8 +198,78 @@ Gráficos: [débito](../evidencias/medicoes/p07_iperf_20261215_201530/graficos/p
 
 ### Notas
 - A CPU é medida por processo, não por thread. A UPF é single-thread no encaminhamento, por isso os seus 100 % são um core cheio. Não se sabe se algum thread do gNB do UERANSIM (por exemplo o do GTP-U) também estava cheio: com ~250 % no processo, isso não se vê.
-- TCP e não UDP: o TCP ajusta-se sozinho ao que o caminho aguenta, por isso mede o débito útil máximo. Com UDP mediria-se a perda a um débito imposto.
+- TCP e não UDP: o TCP ajusta-se sozinho ao que o caminho aguenta, por isso mede o débito útil máximo. A perda e a latência a um débito imposto (UDP) e o ping sob carga estão no [7.2.1](#721-tipos-de-tráfego-tcp-udp-e-latência-sob-carga-5-corridas).
 - Os iperf3 (clientes e servidores) também correm na mesma máquina e gastam 0,4 a 0,6 cores.
+
+## 7.2.1 Tipos de tráfego: TCP, UDP e latência sob carga (5 corridas)
+
+### Porquê
+O TCP da parte B mostra o débito máximo, mas esconde os problemas: quando a fila cresce, abranda sozinho (controlo de congestionamento). Para ver o que acontece **perto do limite** juntaram-se mais dois tipos de tráfego:
+- **UDP a um débito imposto** (200 a 1200 Mbit/s no total): o UDP não abranda, por isso mostra a **perda** e o **jitter**;
+- **ping durante cada teste**: mostra quanto tempo um pacote pequeno espera na **fila** atrás do tráfego (*bufferbloat*).
+
+### Método
+[scripts/p07_trafego.sh](../scripts/p07_trafego.sh), 5 corridas (16/12/2026, 18:24 a 20:55), uma de cada vez:
+1. Reinicia o SMF, a UPF e o AMF, arranca o gNB e liga **21 UEs** (IMSIs 101 a 121): 20 geram carga, o 21.º só faz ping.
+2. Arranca 20 servidores iperf3 em 10.45.0.1 (portas 5301 a 5320), do outro lado da UPF do Open5GS.
+3. Corre os testes, cada um em uplink e downlink (`-R`):
+   - **repouso**: só o ping, 10 s;
+   - **TCP**: 1, 5, 10 e 20 UEs em paralelo, 15 s;
+   - **UDP**: 10 UEs, total de 200, 400, 600, 800, 1000 e 1200 Mbit/s repartido por eles (`-u -b <total/10>M -l 1200`), 10 s.
+4. Durante **cada** teste, o 21.º UE faz ping a 10.45.0.1 de 100 em 100 ms, e a CPU de cada processo é amostrada (`processos.csv`).
+
+```bash
+REPETICOES=5 ./scripts/p07_trafego.sh
+python3 scripts/p07_trafego_estatistica.py evidencias/medicoes/p07_trafego_20261216_182435
+```
+Resultados: [evidencias/medicoes/p07_trafego_20261216_182435/](../evidencias/medicoes/p07_trafego_20261216_182435/) ([estatistica.md](../evidencias/medicoes/p07_trafego_20261216_182435/estatistica.md), com os valores de cada corrida).
+
+A estatística é a do [7.1.1](#711-repetições-10-corridas-e-intervalos-de-confiança): a amostra é a corrida, IC 95 % pela t de Student com n = 5. Os débitos são recalculados a partir dos JSON do iperf3 e **não contam os clientes que terminaram com erro** (ver "Notas").
+
+### Resultados (média ± IC 95 %, 5 corridas)
+
+**TCP** (o débito é o total dos UEs):
+| UEs | Uplink (Mbit/s) | Ping uplink (mediana, ms) | Downlink (Mbit/s) | Ping downlink (mediana, ms) |
+|---|---|---|---|---|
+| 1 | 954 ± 200 | 3,5 ± 4,1 | 944 ± 88 | 20 ± 13 |
+| 5 | 961 ± 110 | 14,2 ± 1,4 | 920 ± 120 | 108 ± 12 |
+| 10 | 926 ± 110 | 16,5 ± 2,4 | 917 ± 62 | 105 ± 6 |
+| 20 | 907 ± 82 | 19,5 ± 1,9 | 916 ± 71 | 112 ± 5 |
+
+Ping em repouso: **1,36 ± 0,46 ms**.
+
+**UDP** (10 UEs; "recebido" é o total do lado de quem recebe):
+| Taxa pedida (Mbit/s) | Uplink recebido | Perda % | Ping (mediana, ms) | Downlink recebido | Perda % | Ping (mediana, ms) | Clientes com erro |
+|---|---|---|---|---|---|---|---|
+| 200 | 200 | 0 | 0,22 ± 0,02 | 200 | 0 | 0,22 ± 0,01 | 0/50 |
+| 400 | 400 | 0 | 0,28 ± 0,03 | 400 | 0 | 0,29 ± 0,05 | 0/50 |
+| 600 | 586 ± 25 | 0,05 ± 0,08 | 309 ± 620 | 598 ± 5 | 0,2 ± 0,7 | 3,9 ± 8,4 | 0/50 |
+| 800 | 670 ± 150 | 0,8 ± 1,6 | 1748 ± 2800 | 737 ± 75 | 1,2 ± 1,4 | 24 ± 36 | 3/50 |
+| 1000 e 1200 | saturado, ver "Notas" | | | | | | 14/50 em cada |
+
+CPU (mediana durante o teste, média das 5 corridas; 100 % = um core):
+| Teste | UPF do Open5GS | UEs (`nr-ue`) | gNB (`nr-gnb`) |
+|---|---|---|---|
+| TCP, 20 UEs, uplink / downlink | 89 % / 98 % | 339 % / 359 % | 248 % / 279 % |
+| UDP 200, uplink / downlink | 14 % / 22 % | 84 % / 78 % | 54 % / 52 % |
+| UDP 400, uplink / downlink | 28 % / 47 % | 190 % / 199 % | 108 % / 122 % |
+| UDP 600, uplink / downlink | 56 % / 80 % | 430 % / 349 % | 173 % / 165 % |
+| UDP 800, uplink / downlink | 58 % / 89 % | 516 % / 472 % | 173 % / 183 % |
+
+### O que se conclui
+- **TCP: o número de UEs não muda o total** (~0,9 a 0,96 Gbit/s, intervalos sobrepostos), com a UPF do Open5GS num core cheio (89 a 99 %). Confirma a parte B com 5 repetições.
+- **O TCP enche a fila.** O ping sobe de 1,4 ms em repouso para **~105 a 112 ms** com TCP no downlink (5 ou mais UEs) e para 14 a 20 ms no uplink. É *bufferbloat*: o TCP só abranda quando a fila já está cheia, e o ping espera atrás dela. A diferença entre sentidos indica que a fila maior está no caminho do downlink (UPF → gNB → UE); qual dos buffers é não foi medido.
+- **UDP até 400 Mbit/s: tudo passa**, sem perda, jitter abaixo de 0,05 ms e ping de ~0,2 ms.
+- **UDP a 600 Mbit/s é o joelho.** A perda continua quase nula, mas em 2 das 5 corridas o ping no uplink subiu para 387 e 1154 ms (nas outras ficou abaixo de 2 ms). Um IC tão largo não quer dizer poucas amostras: quer dizer que o sistema está instável neste ponto e umas corridas caem na saturação e outras não.
+- **A partir de 800 Mbit/s está saturado:** pings que chegam aos segundos, perda média entre 0,2 e 2,7 % (muito variável entre corridas) e clientes iperf3 que falham.
+- **O UDP satura antes do TCP** (~600 contra ~950 Mbit/s), e no uplink **não é a UPF que limita**: fica a ~56–58 % de um core, enquanto os UEs simulados sobem para 4 a 5 cores e o gNB fica parado em ~170 % a partir de 600 Mbit/s. O provável limite é o **UERANSIM** (um gNB que deixa de crescer sugere um thread dele cheio; a CPU não foi medida por thread). No downlink a UPF já chega a 80–89 %. Ou seja: **com UDP, este PC mede sobretudo o simulador**.
+- **Curiosidade: o ping em repouso (1,36 ± 0,46 ms) é mais lento do que com UDP a 200 Mbit/s (0,22 ± 0,02 ms)**, nas 5 corridas e com intervalos que não se sobrepõem. **Hipótese, não verificada:** com o PC parado, os cores e os threads do UERANSIM adormecem (estados de poupança de energia do CPU, *C-states*) e cada ping tem de os acordar; com tráfego constante já estão acordados.
+
+### Notas
+- **Clientes iperf3 com erro.** A 800 Mbit/s ou mais, alguns clientes UDP terminam com `unable to send control message` (3 de 50 a 800; 14 de 50 a 1000 e a 1200). O iperf3 usa uma ligação TCP de controlo, e com a rede saturada até essa ligação deixa de passar. Os clientes que funcionaram enviaram a sua parte certa; os que falharam são excluídos. Por isso a 1000 e 1200 Mbit/s o total já não corresponde à taxa pedida e esses testes servem só para mostrar a saturação.
+- Pela mesma razão, cada teste UDP a 1000 e 1200 Mbit/s demorou ~2 min em vez de 10 s (os clientes esperam até desistir), e cada corrida ~25 min.
+- O `testes.csv` de cada corrida foi escrito durante o teste e conta os clientes com erro como válidos; os números certos são os do `estatistica.md`.
+- Tudo na mesma máquina: UEs, gNB, core, iperf3 e ping partilham os 12 CPUs.
 
 ---
 
@@ -173,7 +278,8 @@ Gráficos: [débito](../evidencias/medicoes/p07_iperf_20261215_201530/graficos/p
 | Carga | O que limita | Evidência |
 |---|---|---|
 | **Registos** (10 a 100 UEs de uma vez) | Nada no core. O tempo de registo cresce com os UEs (fila nas funções), e o atraso maior é do **simulador**: UEs que arrancam antes de ver a célula do gNB esperam ~2,5 s | 100/100 UEs com sessão nas 10 corridas; mediana 0,512 ± 0,059 s com 100 UEs; os UEs lentos são os de `Cell selection failure`; o core no máximo a 41 ± 4 % de um core (SCP) em rajadas de 1 a 3 s (7.1.1) |
-| **Tráfego** (1 a 20 UEs com iperf3) | A **UPF em espaço de utilizador**, num só core: ~0,85 a 1 Gbit/s no total, qualquer que seja o número de UEs | UPF a 88-99 % em todos os testes, débito total constante |
+| **Tráfego** (1 a 20 UEs com iperf3) | A **UPF em espaço de utilizador**, num só core: ~0,85 a 1 Gbit/s no total, qualquer que seja o número de UEs | UPF a 88-99 % em todos os testes, débito total constante (5 corridas no 7.2.1); o ping sobe de 1,4 ms para ~110 ms no downlink (*bufferbloat*) |
+| **UDP a débito imposto** (10 UEs) | Até 400 Mbit/s nada; o joelho é a **~600 Mbit/s**, e no uplink o limite provável é o **UERANSIM**, não a UPF | Sem perda até 600; ping de segundos a partir de 600–800; UPF a ~57 % no uplink, UEs simulados a 4–5 cores (7.2.1) |
 
 - **Comparação com o Free5GC:** com 50 e 100 UEs não há diferença significativa no tempo de registo, mas o Free5GC gasta cerca do dobro da CPU ([10.3](guiao_ponto10.md)).
 - **Funções de controlo:** o SCP é a mais carregada no registo (todas as mensagens SBI passam por ele), seguido do MongoDB, do AMF e do UDM. Com 100 UEs ficam longe do limite.
@@ -191,4 +297,5 @@ Em resumo: neste PC, o Open5GS aguenta 100 registos sem esforço, o plano de dad
 ## 7.4 Falta
 - [x] Parte A: 10, 50 e 100 UEs, tabela e gráficos.
 - [x] Parte B: iperf3 em vários UEs.
+- [x] Tipos de tráfego (TCP, UDP, ping sob carga), 5 corridas com IC 95 % (7.2.1).
 - [x] Onde está o estrangulamento e quanto pesa o NMS.
